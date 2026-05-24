@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn CS by Playing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #00ff88;
+    --accent2: #ff6b35;
+    --accent3: #7c3aed;
+    --text: #e2e2f0;
+    --muted: #6b6b8a;
+    --tag-bg: #1a1a2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    background-image: radial-gradient(ellipse at 10% 0%, #0d1f15 0%, transparent 60%),
+                      radial-gradient(ellipse at 90% 100%, #1a0d2e 0%, transparent 60%);
+  }
+
+  header {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .stat strong {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Filter */
+  .filters {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .filter-btn:hover { color: var(--text); border-color: var(--muted); }
+  .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* Search */
+  .search-wrap {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.9rem;
+    pointer-events: none;
+  }
+
+  /* Grid */
+  .grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .card {
+    background: var(--surface);
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    transition: background 0.12s;
+    position: relative;
+  }
+
+  .card:hover { background: #141420; }
+
+  .card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    text-align: right;
+  }
+
+  .card-body { }
+
+  .card-topic {
+    font-size: 0.65rem;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .card-game {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .card-desc strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .card-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid #003322;
+    border-radius: 2px;
+    transition: all 0.12s;
+    margin-top: 0.2rem;
+    display: inline-block;
+  }
+
+  .card-link:hover {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  .cat-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .cat-frontend   { background: #1a1a08; color: #d4b800; border: 1px solid #2e2e00; }
+  .cat-backend    { background: #0d1f15; color: #00cc66; border: 1px solid #003322; }
+  .cat-security   { background: #1f0d0d; color: #ff5555; border: 1px solid #330000; }
+  .cat-systems    { background: #0d0d1f; color: #7c7cff; border: 1px solid #111133; }
+  .cat-devops     { background: #1a0d1f; color: #c77dff; border: 1px solid #2e0044; }
+  .cat-dsa        { background: #1f150d; color: #ff9f43; border: 1px solid #331a00; }
+  .cat-db         { background: #0d1f1f; color: #00d4d4; border: 1px solid #003333; }
+  .cat-networking { background: #1f1f0d; color: #c8e600; border: 1px solid #2e2e00; }
+
+  .hidden { display: none !important; }
+
+  .no-results {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem;
+    text-align: center;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    display: none;
+  }
+
+  footer {
+    max-width: 900px;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">// learn by playing</p>
+  <h1>CS Topics →<br><span>Real Games</span></h1>
+  <p class="subtitle">Every topic mapped to a free game that teaches it through actual play. No tutorials. Just doing it.</p>
+  <div class="stats">
+    <div class="stat"><strong id="total-count">54</strong>topics mapped</div>
+    <div class="stat"><strong>100%</strong>free</div>
+    <div class="stat"><strong>PC/Browser</strong>only</div>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <span class="search-icon">⌕</span>
+  <input type="text" id="search" placeholder="search topic or game..." />
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="frontend">Frontend</button>
+  <button class="filter-btn" data-filter="backend">Backend</button>
+  <button class="filter-btn" data-filter="security">Security</button>
+  <button class="filter-btn" data-filter="systems">Systems</button>
+  <button class="filter-btn" data-filter="devops">DevOps</button>
+  <button class="filter-btn" data-filter="dsa">DSA</button>
+  <button class="filter-btn" data-filter="db">Database</button>
+  <button class="filter-btn" data-filter="networking">Networking</button>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="no-results" id="no-results">// no results found</div>
+
+<footer>
+  <span>all games verified free · pc + browser only</span>
+  <span>built for devs who learn by doing</span>
+</footer>
+
+<script>
+const data = [
+  // ── FRONTEND ──────────────────────────────────────────────────────────────
+  {
+    cat: "frontend",
+    topic: "CSS Selectors",
+    game: "CSS Diner",
+    desc: "32 progressively harder levels. You plate food items using CSS selectors — <strong>:nth-child</strong>, <strong>:not()</strong>, combinators, the works. By the end you'll never blank on a selector again.",
+    url: "https://flukeout.github.io"
+  },
+  {
+    cat: "frontend",
+    topic: "CSS Flexbox",
+    game: "Flexbox Froggy",
+    desc: "Move frogs onto lilypads using only flexbox properties. Covers <strong>justify-content</strong>, <strong>align-items</strong>, <strong>flex-direction</strong>, <strong>flex-wrap</strong>. 24 levels, clean progression.",
+    url: "https://flexboxfroggy.com"
+  },
+  {
+    cat: "frontend",
+    topic: "CSS Grid",
+    game: "Grid Garden",
+    desc: "Water your carrot garden using CSS Grid. Teaches <strong>grid-column</strong>, <strong>grid-row</strong>, <strong>grid-area</strong>, and span syntax across 28 levels.",
+    url: "https://cssgridgarden.com"
+  },
+  {
+    cat: "frontend",
+    topic: "CSS Flexbox (advanced)",
+    game: "Flexbox Defense",
+    desc: "Tower defense where you position gun towers using flexbox. Same concepts as Froggy but in a more stressful, game-y context — good for solidifying under pressure.",
+    url: "http://www.flexboxdefense.com"
+  },
+  {
+    cat: "frontend",
+    topic: "JavaScript Logic",
+    game: "Elevator Saga",
+    desc: "Program elevator logic in real JS. You handle <strong>real passengers</strong>, real queues, real performance metrics. Forces you to think about algorithms AND JS syntax at the same time.",
+    url: "https://play.elevatorsaga.com"
+  },
+  {
+    cat: "frontend",
+    topic: "JavaScript (beginner)",
+    game: "CodeCombat",
+    desc: "RPG where you write actual JS or Python to move your character, defeat enemies, solve puzzles. Real typed code — not blocks. Free tiers cover a LOT of fundamentals.",
+    url: "https://codecombat.com"
+  },
+  {
+    cat: "frontend",
+    topic: "JavaScript (challenges)",
+    game: "CodinGame",
+    desc: "25+ language support. Short puzzle-games with real game graphics. Great for practicing <strong>loops, conditionals, string manipulation</strong> in JS. Also has multiplayer coding battles.",
+    url: "https://www.codingame.com"
+  },
+  {
+    cat: "frontend",
+    topic: "JavaScript Tower",
+    game: "SchemaVerse",
+    desc: "Space conquest game run 100% by SQL queries — but the JS version lets you write scripts to control ships. Real-time strategy meets programming logic.",
+    url: "https://schemaverse.com"
+  },
+  {
+    cat: "frontend",
+    topic: "Regex",
+    game: "Regex Crossword",
+    desc: "Crossword puzzles where every answer must match regex patterns. Teaches <strong>anchors, quantifiers, groups, lookaheads</strong> by making you think from both directions at once.",
+    url: "https://regexcrossword.com"
+  },
+  {
+    cat: "frontend",
+    topic: "Regex (visual)",
+    game: "RegexOne",
+    desc: "Not a game but a <strong>pure interactive tutorial</strong> — 15+ progressive exercises with live matching. Fastest way to go from zero to competent with regex.",
+    url: "https://regexone.com"
+  },
+  {
+    cat: "frontend",
+    topic: "VIM / Terminal Editor",
+    game: "VIM Adventures",
+    desc: "Adventure game entirely controlled by vim keybindings. Forces muscle memory for <strong>hjkl, w, b, dd, yy, p</strong>. If you ever want to be fast in a terminal, start here.",
+    url: "https://vim-adventures.com"
+  },
+  {
+    cat: "frontend",
+    topic: "React / UI Thinking",
+    game: "CodeSandbox Challenges",
+    desc: "Browser-based mini-challenges where you fix broken React components. Teaches <strong>state, props, event handling, re-renders</strong> by debugging real broken UIs.",
+    url: "https://codesandbox.io"
+  },
+  {
+    cat: "frontend",
+    topic: "TypeScript",
+    game: "TypeHero",
+    desc: "Type-puzzle game. You fix broken TypeScript type signatures to make them pass. Covers <strong>generics, conditional types, mapped types, infer</strong>. Challenging and addictive.",
+    url: "https://typehero.dev"
+  },
+
+  // ── BACKEND ────────────────────────────────────────────────────────────────
+  {
+    cat: "backend",
+    topic: "Python Logic",
+    game: "CheckiO",
+    desc: "Solve coding missions in a game-world using Python or JS. Each island = a topic area (strings, data structures, etc.). You can see other players' solutions after submitting yours.",
+    url: "https://checkio.org"
+  },
+  {
+    cat: "backend",
+    topic: "Python (RPG style)",
+    game: "Empire of Code",
+    desc: "Space strategy game. You defend your base and attack others — all by writing Python or JS scripts. Real async logic, resource management, attack timing.",
+    url: "https://empireofcode.com"
+  },
+  {
+    cat: "backend",
+    topic: "API / HTTP concepts",
+    game: "Postman Student Expert",
+    desc: "Gamified API learning path. You complete challenges using Postman — <strong>GET, POST, auth headers, query params, response parsing</strong>. Earns you a badge and teaches real API fluency.",
+    url: "https://academy.postman.com"
+  },
+  {
+    cat: "backend",
+    topic: "Logic / Problem Solving",
+    game: "Codewars",
+    desc: "Kata-based platform. Solve small JS/Python challenges ranked by difficulty (8kyu → 1kyu). Community-reviewed, addictive, and covers everything from array manipulation to recursion.",
+    url: "https://www.codewars.com"
+  },
+  {
+    cat: "backend",
+    topic: "Algorithms",
+    game: "CodinGame (Bot Programming)",
+    desc: "Write bots that compete against other bots in real-time — pathfinding, game theory, optimization. Your code IS the backend. Forces algorithmic thinking under constraints.",
+    url: "https://www.codingame.com/multiplayer/bot-programming"
+  },
+
+  // ── SYSTEM DESIGN ──────────────────────────────────────────────────────────
+  {
+    cat: "systems",
+    topic: "System Design / Architecture",
+    game: "Upload Labs",
+    desc: "The one that inspired this whole list. You build data pipelines, manage node flows, handle throughput bottlenecks. You're literally <strong>doing distributed system thinking</strong> as gameplay.",
+    url: "https://upload.io/labs"
+  },
+  {
+    cat: "systems",
+    topic: "Scaling / Load Balancing",
+    game: "DevOps Daily: Scaling Simulator",
+    desc: "Interactive game where you experiment with horizontal vs vertical scaling. Real budget constraints, performance impact, and reliability scores. Teaches CAP tradeoffs visually.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "systems",
+    topic: "Microservices",
+    game: "DevOps Daily: Microservices Designer",
+    desc: "Design and deploy microservices. You see communication patterns, handle failures, and scale independently. Game asks you 'when to use microservices' with real tradeoff consequences.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "systems",
+    topic: "Service Mesh / mTLS",
+    game: "DevOps Daily: Service Mesh Visualizer",
+    desc: "Interactive proxy that shows mTLS, traffic splitting, retries, circuit breakers. Explore Istio/Linkerd patterns by actually toggling policies and watching traffic behavior.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "systems",
+    topic: "Computer Architecture (deep)",
+    game: "Nand2Tetris",
+    desc: "The legendary course. Start from a NAND gate and build an entire computer — ALU, CPU, assembler, compiler, OS — until Tetris runs on hardware YOU made. Teaches everything.",
+    url: "https://www.nand2tetris.org"
+  },
+  {
+    cat: "systems",
+    topic: "Low-level / Assembly",
+    game: "Microcorruption",
+    desc: "Browser-based. You're a thief cracking electronic locks by exploiting vulnerabilities. Uses real assembly language (MSP430). Teaches <strong>registers, memory, stack frames, buffer overflows</strong>.",
+    url: "https://microcorruption.com"
+  },
+  {
+    cat: "systems",
+    topic: "Programming Logic (visual)",
+    game: "Human Resource Machine",
+    desc: "You 'program' office workers using a visual instruction set that mirrors real assembly. Covers <strong>loops, conditionals, registers, subroutines</strong>. Free on browser via specific ports.",
+    url: "https://tomorrowcorporation.com/humanresourcemachine"
+  },
+  {
+    cat: "systems",
+    topic: "Logic Gates / Boolean",
+    game: "Logic.ly (free tier)",
+    desc: "Browser circuit simulator. Drag-drop logic gates, build AND/OR/NOT/XOR circuits, then combine them into flip-flops and adders. Foundations of how CPUs actually work.",
+    url: "https://logic.ly/demo"
+  },
+  {
+    cat: "systems",
+    topic: "Concurrency / Threads",
+    game: "Deadlock Empire",
+    desc: "Puzzle game where you control thread scheduling to cause (or prevent) race conditions and deadlocks. Makes abstract concurrency bugs <strong>physically tangible</strong>.",
+    url: "https://deadlockempire.github.io"
+  },
+
+  // ── SECURITY ────────────────────────────────────────────────────────────────
+  {
+    cat: "security",
+    topic: "Linux / Terminal Basics",
+    game: "OverTheWire: Bandit",
+    desc: "SSH into a remote server. Each level hides a password. You learn <strong>ls, cat, grep, find, file, chmod, pipes, redirects</strong> — not by reading, by needing them to survive.",
+    url: "https://overthewire.org/wargames/bandit"
+  },
+  {
+    cat: "security",
+    topic: "Web Security (PHP/HTTP)",
+    game: "OverTheWire: Natas",
+    desc: "Hack web apps hosted by OverTheWire. Covers <strong>source code inspection, cookie manipulation, SQL injection, XSS, path traversal</strong>. Pure browser, no setup.",
+    url: "https://overthewire.org/wargames/natas"
+  },
+  {
+    cat: "security",
+    topic: "Cryptography",
+    game: "OverTheWire: Krypton",
+    desc: "Crack increasingly complex encryption — Caesar cipher → transposition → Vigenere → more. Teaches you <strong>how encryption actually breaks</strong>, not just how it works.",
+    url: "https://overthewire.org/wargames/krypton"
+  },
+  {
+    cat: "security",
+    topic: "Binary Exploitation",
+    game: "OverTheWire: Narnia",
+    desc: "Buffer overflows and binary exploitation challenges. You learn to manipulate memory, overwrite return addresses, understand how <strong>stack-based attacks</strong> actually work.",
+    url: "https://overthewire.org/wargames/narnia"
+  },
+  {
+    cat: "security",
+    topic: "Ethical Hacking (guided)",
+    game: "TryHackMe",
+    desc: "Gamified cybersecurity learning platform. Guided 'rooms' on topics like privilege escalation, network scanning, web attacks. Browser-based with VMs you can hack legally.",
+    url: "https://tryhackme.com"
+  },
+  {
+    cat: "security",
+    topic: "CTF / General Hacking",
+    game: "PicoCTF",
+    desc: "High-school/college CTF run by Carnegie Mellon. Permanent challenge archive. Covers crypto, forensics, web, binary, reverse engineering. Free, browser-friendly, well-documented.",
+    url: "https://picoctf.org"
+  },
+  {
+    cat: "security",
+    topic: "Reverse Engineering",
+    game: "Microcorruption",
+    desc: "Same game as the systems entry but highlighted here: you read and manipulate raw assembly to exploit real lock firmware. Best reverse engineering intro that exists for free.",
+    url: "https://microcorruption.com"
+  },
+
+  // ── DEVOPS / CICD ───────────────────────────────────────────────────────────
+  {
+    cat: "devops",
+    topic: "Git Branching",
+    game: "Learn Git Branching",
+    desc: "Interactive visual game. You run git commands and watch the commit graph update in real-time. Covers <strong>branch, merge, rebase, cherry-pick, HEAD detachment</strong>. Best git tool ever made.",
+    url: "https://learngitbranching.js.org"
+  },
+  {
+    cat: "devops",
+    topic: "Git (visual + cards)",
+    game: "Oh My Git!",
+    desc: "Desktop game (free, open source) where git commands are playing cards. You play cards to solve git puzzles. Makes git visual and tactile in a way no tutorial can.",
+    url: "https://ohmygit.org"
+  },
+  {
+    cat: "devops",
+    topic: "Linux Commands",
+    game: "DevOps Daily: Linux Terminal",
+    desc: "Simulated terminal with 6 progressive lessons on <strong>pwd, ls, cd, cat, grep, chmod, pipes</strong>. No setup, runs in browser. Good warm-up before OverTheWire Bandit.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "devops",
+    topic: "GitOps",
+    game: "DevOps Daily: GitOps Simulator",
+    desc: "Interactive scenarios that teach Git as source of truth, automated sync, and drift detection. Covers the 'why' of GitOps — not just the commands.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "devops",
+    topic: "SRE / Incident Response",
+    game: "DevOps Daily: Uptime Defender",
+    desc: "Fast-paced SRE game — defend infrastructure uptime. Handle incoming incidents by adding nodes, rotating logs, failing over, restarting pods, scaling databases. Chaos engineering in game form.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "devops",
+    topic: "DNS",
+    game: "DevOps Daily: DNS Simulator",
+    desc: "Step-by-step interactive DNS resolution. Visualizes the hierarchy, shows caching at each level, shows the difference between recursive and iterative queries.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "devops",
+    topic: "HTTP / Network Stack",
+    game: "DevOps Daily: HTTP Packet Journey",
+    desc: "Follow a single HTTP/HTTPS packet through the entire network stack with animations — DNS, TCP handshake, TLS, CDN, load balancer, server. Clicks everything into place.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "devops",
+    topic: "Load Balancing",
+    game: "DevOps Daily: Load Balancer",
+    desc: "Interactive game teaching different load balancing algorithms — round robin, least connections, IP hash. Watch how traffic distributes across servers under different loads.",
+    url: "https://devops-daily.com/games"
+  },
+
+  // ── DSA ─────────────────────────────────────────────────────────────────────
+  {
+    cat: "dsa",
+    topic: "Algorithms & Data Structures",
+    game: "LeetCode (free)",
+    desc: "Not a 'game' but the closest thing to a ranked RPG for algorithms. Solve real DSA problems, see your skill rank rise. Free tier covers hundreds of problems with editorial solutions.",
+    url: "https://leetcode.com"
+  },
+  {
+    cat: "dsa",
+    topic: "Pathfinding Algorithms",
+    game: "PathFinding.js Visualizer",
+    desc: "Interactive visualizer for Dijkstra, A*, BFS, DFS. Draw your own walls and watch the algorithm explore. Nothing makes graph algorithms click faster than <strong>watching them move</strong>.",
+    url: "https://qiao.github.io/PathFinding.js/visual"
+  },
+  {
+    cat: "dsa",
+    topic: "Sorting Algorithms",
+    game: "Sorting Visualizer (various)",
+    desc: "Watch Bubble, Merge, Quick, Heap sort race each other on the same data. Multiple free browser versions. Lets you internalize O(n²) vs O(n log n) <strong>visually</strong>.",
+    url: "https://visualgo.net/en/sorting"
+  },
+  {
+    cat: "dsa",
+    topic: "Data Structures (visual)",
+    game: "VisuAlgo",
+    desc: "Visualize linked lists, stacks, queues, trees, heaps, graphs with step-by-step animations. Then solve practice questions. Covers every common structure taught in CS.",
+    url: "https://visualgo.net"
+  },
+  {
+    cat: "dsa",
+    topic: "Binary / Logic (assembly style)",
+    game: "TIS-100",
+    desc: "Free to play on browser (via itch.io ports). You program a fictional parallel computer using minimal assembly. Forces you to think about <strong>registers, data flow, parallel execution</strong>.",
+    url: "https://www.zachtronics.com/tis-100"
+  },
+  {
+    cat: "dsa",
+    topic: "Optimization / Efficiency",
+    game: "SpaceChem",
+    desc: "Chemical puzzle game by Zachtronics. Program molecular machines using visual pipelines — maps directly to concepts like <strong>in-order execution, branching, subroutines, pipelining</strong>.",
+    url: "https://www.zachtronics.com/spacechem"
+  },
+
+  // ── DATABASE ────────────────────────────────────────────────────────────────
+  {
+    cat: "db",
+    topic: "SQL (beginner)",
+    game: "SQL Murder Mystery",
+    desc: "Solve a murder using SQL queries. Start with a crime scene report, JOIN tables, filter suspects, chase clues. Teaches <strong>SELECT, WHERE, JOIN, GROUP BY, subqueries</strong> through actual investigation.",
+    url: "https://mystery.knightlab.com"
+  },
+  {
+    cat: "db",
+    topic: "SQL (challenges)",
+    game: "SQLZoo",
+    desc: "Interactive SQL tutorials with immediate feedback. Covers <strong>aggregates, window functions, self-joins, CTEs</strong>. The 'hard' problems are genuinely hard — not fake hard.",
+    url: "https://sqlzoo.net"
+  },
+  {
+    cat: "db",
+    topic: "Database Indexes",
+    game: "DevOps Daily: Index Simulator",
+    desc: "Interactive tool showing what happens during a full table scan vs index seek. Visualizes B-tree structure. Makes you <strong>feel</strong> the difference between indexed and unindexed queries.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "db",
+    topic: "NoSQL / DB Types",
+    game: "DevOps Daily: Database Chooser",
+    desc: "Game where you pick the right DB for each scenario. Learn SQL vs NoSQL vs Graph vs Time-Series tradeoffs. CAP theorem gets explained by consequences, not theory.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "db",
+    topic: "SQL (space strategy)",
+    game: "SchemaVerse",
+    desc: "Multiplayer space conquest game where you issue SQL commands to control ships and resources. Real PostgreSQL database. Your <strong>queries ARE your strategy</strong>.",
+    url: "https://schemaverse.com"
+  },
+
+  // ── NETWORKING ────────────────────────────────────────────────────────────────
+  {
+    cat: "networking",
+    topic: "Networking Fundamentals",
+    game: "OverTheWire: Bandit (later levels)",
+    desc: "Later Bandit levels require SSH, port forwarding, netcat, SSL/TLS connections. You're <strong>doing networking</strong>, not reading about it. Teaches TCP, ports, services hands-on.",
+    url: "https://overthewire.org/wargames/bandit"
+  },
+  {
+    cat: "networking",
+    topic: "Network Protocols (visual)",
+    game: "DevOps Daily: HTTP Journey",
+    desc: "Animated packet trace through the full network stack. DNS → TCP → TLS → CDN → App server. Each layer explained by what the packet actually does, not theory.",
+    url: "https://devops-daily.com/games"
+  },
+  {
+    cat: "networking",
+    topic: "Subnetting / IP",
+    game: "SubnettingPractice.com",
+    desc: "Gamified subnetting drill. Given an IP and requirement, calculate subnet mask, network address, broadcast. Tracks your speed and accuracy. Pure reps = fluency.",
+    url: "https://subnettingpractice.com"
+  },
+  {
+    cat: "networking",
+    topic: "Firewall / Network Security",
+    game: "TryHackMe: Pre-Security Path",
+    desc: "Covers networking fundamentals (OSI model, DNS, HTTP), then segues into practical security. You configure and break things, not just read about them.",
+    url: "https://tryhackme.com/path/outline/presecurity"
+  },
+];
+
+const grid = document.getElementById('grid');
+const noResults = document.getElementById('no-results');
+const searchInput = document.getElementById('search');
+const filterBtns = document.querySelectorAll('.filter-btn');
+
+let activeFilter = 'all';
+let searchTerm = '';
+
+const catLabels = {
+  frontend: 'Frontend',
+  backend: 'Backend',
+  security: 'Security',
+  systems: 'Systems',
+  devops: 'DevOps / CI-CD',
+  dsa: 'DSA',
+  db: 'Database',
+  networking: 'Networking',
+};
+
+function render() {
+  const filtered = data.filter(d => {
+    const matchFilter = activeFilter === 'all' || d.cat === activeFilter;
+    const q = searchTerm.toLowerCase();
+    const matchSearch = !q || 
+      d.topic.toLowerCase().includes(q) || 
+      d.game.toLowerCase().includes(q) ||
+      d.desc.toLowerCase().replace(/<[^>]+>/g,'').includes(q);
+    return matchFilter && matchSearch;
+  });
+
+  grid.innerHTML = '';
+
+  filtered.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="card-body">
+        <span class="cat-tag cat-${item.cat}">${catLabels[item.cat]}</span>
+        <div class="card-topic">${item.topic}</div>
+        <div class="card-game">${item.game}</div>
+        <div class="card-desc">${item.desc}</div>
+      </div>
+      <a class="card-link" href="${item.url}" target="_blank" rel="noopener">play →</a>
+    `;
+    grid.appendChild(card);
+  });
+
+  noResults.style.display = filtered.length === 0 ? 'block' : 'none';
+  document.getElementById('total-count').textContent = data.length;
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+searchInput.addEventListener('input', e => {
+  searchTerm = e.target.value;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Full Tech Stack Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #faf9f6;
+    --surface2: #f0ede8;
+    --surface3: #e8e4de;
+    --border: #e0dbd4;
+    --border-soft: #ebe7e1;
+    --text: #2a2520;
+    --text-2: #6b6560;
+    --text-3: #9c9690;
+    --accent: #c4975a;
+    --accent-soft: #f0e8d8;
+    --accent-text: #8a6535;
+    --gold: #e6a817;
+    --gold-dim: #c8961a;
+    --tag-bg: #edeae4;
+    --tag-text: #6b6560;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-xs: 5px;
+    --shadow: 0 2px 12px rgba(42,37,32,0.06);
+    --shadow-hover: 0 6px 24px rgba(42,37,32,0.10);
+    --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .title-block h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .title-block p {
+    font-size: 0.8rem;
+    color: var(--text-3);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    color: var(--text-3);
+    background: var(--surface2);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border-soft);
+    white-space: nowrap;
+  }
+
+  .legend-item .s { color: var(--gold); font-size: 0.72rem; }
+
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 0;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-3);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 10px 14px 10px 36px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.82rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    outline: none;
+    transition: var(--transition);
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(196,151,90,0.12);
+  }
+
+  input[type="text"]::placeholder { color: var(--text-3); }
+
+  .count-badge {
+    font-size: 0.72rem;
+    color: var(--text-3);
+    white-space: nowrap;
+    padding: 4px 0;
+  }
+
+  /* FILTER CHIPS */
+  .filter-row {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0.85rem 2rem;
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--surface);
+  }
+
+  .filter-row::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    padding: 5px 13px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+
+  .chip:hover { background: var(--surface2); color: var(--text); }
+
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 4rem;
+  }
+
+  /* SECTION */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow var(--transition);
+  }
+
+  .section:hover { box-shadow: var(--shadow-hover); }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--transition);
+    gap: 12px;
+  }
+
+  .section-header:hover { background: var(--surface2); }
+
+  .section-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .section-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .section-count {
+    font-size: 0.72rem;
+    color: var(--text-3);
+    background: var(--surface2);
+    padding: 2px 9px;
+    border-radius: 20px;
+    border: 1px solid var(--border-soft);
+  }
+
+  .chevron {
+    color: var(--text-3);
+    font-size: 0.75rem;
+    transition: transform var(--transition);
+    flex-shrink: 0;
+  }
+
+  .section.collapsed .chevron { transform: rotate(-90deg); }
+  .section.collapsed .section-body { display: none; }
+
+  .section-body { border-top: 1px solid var(--border-soft); }
+
+  /* ITEM */
+  .item {
+    display: flex;
+    gap: 14px;
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--border-soft);
+    transition: background var(--transition);
+    align-items: flex-start;
+  }
+
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: #fdfcf9; }
+
+  .item-star-col {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 52px;
+    padding-top: 2px;
+  }
+
+  .stars-display {
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    line-height: 1;
+  }
+
+  .stars-dim { color: #ddd6cc; }
+
+  .star-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-3);
+  }
+
+  .item-content { flex: 1; min-width: 0; }
+
+  .item-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .tags-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--tag-text);
+    background: var(--tag-bg);
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-soft);
+    line-height: 1.4;
+    transition: var(--transition);
+  }
+
+  .tag.highlight {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-color: rgba(196,151,90,0.3);
+    font-weight: 500;
+  }
+
+  /* EMPTY */
+  .empty {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-3);
+    font-size: 0.85rem;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-3);
+    padding: 2rem;
+    border-top: 1px solid var(--border-soft);
+    background: var(--surface);
+  }
+
+  /* ANIMATIONS */
+  .section {
+    animation: fadeUp 0.3s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 1.5rem 1rem 1rem; }
+    .filter-row, .main { padding-left: 1rem; padding-right: 1rem; }
+    .header-inner { gap: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="title-block">
+        <h1>Full Tech Stack Reference</h1>
+        <p>Complete roadmap — AI, Backend, Data Engineering, Cloud, DevOps & more</p>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="s">★★★★★</span> Core / Non-negotiable</span>
+        <span class="legend-item"><span class="s">★★★★</span> Very important</span>
+        <span class="legend-item"><span class="s">★★★</span> Useful to know</span>
+        <span class="legend-item"><span class="s">★★</span> Good to have</span>
+        <span class="legend-item"><span class="s">★</span> Niche / optional</span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search tools, topics, concepts..." oninput="render()" />
+      </div>
+      <span class="count-badge" id="countBadge"></span>
+    </div>
+  </div>
+</div>
+
+<div class="filter-row" id="filterRow"></div>
+
+<div class="main" id="main"></div>
+
+<div class="footer">Stars reflect job market demand + foundational importance — not hype. &nbsp;·&nbsp; Built as a one-time reference.</div>
+
+<script>
+const data = [
+  { section: "Python", items: [
+    { name: "Python Core", stars: 5, topics: ["syntax & data types","OOP","decorators","generators","context managers","comprehensions","itertools","functools","type hints","async/await","threading vs multiprocessing","GIL","memory management","virtual environments","pip / Poetry / uv"] },
+    { name: "FastAPI", stars: 5, topics: ["routing","request/response models","Pydantic validation","dependency injection","middleware","background tasks","OAuth2 / JWT auth","OpenAPI docs","lifespan events","async support"] },
+    { name: "Pydantic", stars: 5, topics: ["BaseModel","field validators","model serialization","custom types","settings management","v2 API changes"] },
+    { name: "Flask", stars: 3, topics: ["blueprints","request context","Jinja2 templating","Flask-RESTful","Flask-SQLAlchemy","middleware","testing"] },
+    { name: "Django", stars: 3, topics: ["MVT pattern","ORM","migrations","DRF (REST framework)","signals","middleware","admin panel","auth system","channels (WebSockets)"] },
+    { name: "Celery", stars: 4, topics: ["task queues","workers","beat scheduler","retry logic","chord/chain/group","result backends","Redis/RabbitMQ as broker"] },
+    { name: "Pytest", stars: 5, topics: ["fixtures","parametrize","mocking (unittest.mock)","conftest.py","coverage","async testing","pytest-httpx","factory_boy"] },
+    { name: "Poetry / uv", stars: 4, topics: ["dependency management","lock files","virtual envs","publishing packages","pyproject.toml"] },
+    { name: "Packaging & Tooling", stars: 3, topics: ["setuptools","wheels","Makefile","pre-commit hooks","black","ruff","mypy","isort"] },
+  ]},
+  { section: "Python for AI/ML", items: [
+    { name: "NumPy", stars: 5, topics: ["ndarray","broadcasting","vectorized ops","linear algebra","random","indexing & slicing","performance vs loops"] },
+    { name: "Pandas", stars: 5, topics: ["DataFrame/Series","groupby","merge/join","pivot tables","apply/map/applymap","time series","handling nulls","read_csv/parquet/json"] },
+    { name: "Polars", stars: 4, topics: ["lazy evaluation","expression API","vs Pandas benchmarks","Arrow backend","streaming large files"] },
+    { name: "Matplotlib / Seaborn", stars: 4, topics: ["figure/axes API","plot types","subplots","styling","seaborn statistical plots"] },
+    { name: "Plotly / Dash", stars: 3, topics: ["interactive charts","Dash app layout","callbacks","deployment"] },
+    { name: "Jupyter / JupyterHub", stars: 4, topics: ["notebooks","magic commands","widgets","nbconvert","papermill","JupyterHub multi-user","VS Code notebooks"] },
+    { name: "Scikit-learn", stars: 5, topics: ["pipelines","preprocessing","train/test split","cross-validation","GridSearchCV","classification/regression/clustering","feature importance","model persistence"] },
+    { name: "PyTorch", stars: 5, topics: ["tensors","autograd","nn.Module","DataLoader","custom datasets","loss functions","optimizers","GPU training","model checkpointing","torchvision/torchaudio","torch.compile"] },
+    { name: "TensorFlow / Keras", stars: 4, topics: ["Sequential & Functional API","custom layers","callbacks","TensorBoard","SavedModel","TFLite","TF Serving"] },
+    { name: "Hugging Face Transformers", stars: 5, topics: ["AutoModel/AutoTokenizer","pipeline API","fine-tuning","Trainer API","PEFT/LoRA","model hub","Datasets library","Evaluate","Accelerate"] },
+    { name: "Great Expectations", stars: 3, topics: ["data validation","expectations suites","data docs","checkpoints","pipeline integration"] },
+  ]},
+  { section: "Machine Learning", items: [
+    { name: "Mathematics for ML", stars: 5, topics: ["linear algebra (vectors, matrices, eigenvalues, SVD, PCA)","calculus (derivatives, chain rule, partial derivatives, Jacobian, Hessian)","probability (Bayes' theorem, distributions, expectation, variance)","statistics (hypothesis testing, confidence intervals, p-value, MLE, MAP)","information theory (entropy, KL divergence, cross-entropy)","optimization (gradient descent, convexity, Lagrange multipliers)"] },
+    { name: "Classical ML Algorithms", stars: 5, topics: ["linear/logistic regression","decision trees","random forests","gradient boosting (XGBoost, LightGBM, CatBoost)","SVM","k-NN","k-Means","DBSCAN","PCA","t-SNE","UMAP","Naive Bayes","regularization (L1/L2/ElasticNet)"] },
+    { name: "Model Evaluation", stars: 5, topics: ["bias-variance tradeoff","overfitting/underfitting","cross-validation","confusion matrix","accuracy/precision/recall/F1","ROC-AUC","RMSE/MAE/R²","learning curves","calibration"] },
+    { name: "Deep Learning Fundamentals", stars: 5, topics: ["perceptron","backpropagation","activation functions (ReLU, sigmoid, GELU, SiLU)","batch normalization","dropout","weight initialization","vanishing/exploding gradients","optimizers (SGD, Adam, AdamW, Lion)"] },
+    { name: "CNN (Computer Vision)", stars: 4, topics: ["convolutions","pooling","ResNet/VGG/EfficientNet","object detection (YOLO, Faster RCNN)","segmentation (UNet, SAM)","image classification","transfer learning","data augmentation"] },
+    { name: "RNN / LSTM / GRU", stars: 3, topics: ["sequence modeling","vanishing gradient problem","bidirectional RNNs","seq2seq","attention mechanism basics"] },
+    { name: "Transformer Architecture", stars: 5, topics: ["self-attention","multi-head attention","positional encoding","encoder-decoder","BERT/GPT architecture","vision transformers (ViT)","cross-attention","flash attention"] },
+    { name: "NLP", stars: 5, topics: ["tokenization","word embeddings (Word2Vec, GloVe, FastText)","text classification","NER","sentiment analysis","question answering","summarization","translation","RAG","semantic search"] },
+    { name: "Generative AI / LLMs", stars: 5, topics: ["GPT family","Claude","Gemini","LLaMA","Mistral","prompt engineering","few-shot/zero-shot","chain-of-thought","RLHF","DPO","SFT","instruction tuning","context window","KV cache"] },
+    { name: "Fine-tuning & PEFT", stars: 5, topics: ["LoRA","QLoRA","adapter layers","full fine-tuning","instruction tuning datasets","FLAN","Alpaca","hyperparameter tuning","catastrophic forgetting"] },
+    { name: "Reinforcement Learning", stars: 3, topics: ["MDP","Q-learning","policy gradient","PPO","reward modeling","RLHF","multi-armed bandit","model-based RL"] },
+    { name: "Recommendation Systems", stars: 3, topics: ["collaborative filtering","matrix factorization","content-based","hybrid models","cold start problem","ALS","two-tower models"] },
+    { name: "Time Series", stars: 3, topics: ["stationarity","ARIMA","SARIMA","Prophet","LSTM for TS","seasonality & trends","forecasting metrics"] },
+    { name: "XGBoost / LightGBM / CatBoost", stars: 5, topics: ["gradient boosting internals","hyperparameter tuning","feature importance","SHAP values","cross-validation","early stopping","GPU training"] },
+    { name: "Explainability / XAI", stars: 4, topics: ["SHAP","LIME","feature attribution","saliency maps","attention visualization","model cards"] },
+    { name: "Edge AI / TinyML", stars: 2, topics: ["quantization (INT8/FP16)","pruning","knowledge distillation","ONNX export","TFLite","Core ML","deployment on edge devices"] },
+    { name: "Multimodal AI", stars: 4, topics: ["CLIP","image-text models","audio-text (Whisper)","video understanding","GPT-4V / Claude 3 vision","LLaVA"] },
+  ]},
+  { section: "Backend & API", items: [
+    { name: "REST API Design", stars: 5, topics: ["HTTP methods","status codes","CRUD","versioning","pagination","rate limiting","idempotency","HATEOAS","OpenAPI/Swagger"] },
+    { name: "GraphQL", stars: 3, topics: ["schema definition","queries/mutations/subscriptions","resolvers","DataLoader (N+1 problem)","Strawberry / Ariadne (Python)","Apollo (JS)"] },
+    { name: "gRPC + Protobuf", stars: 4, topics: ["protocol buffers","service definitions","unary/streaming RPC","deadline/timeout","interceptors","grpcio","vs REST"] },
+    { name: "WebSockets", stars: 4, topics: ["ws protocol","connection lifecycle","rooms/broadcast","FastAPI WebSockets","Socket.IO","real-time use cases"] },
+    { name: "Authentication & Authorization", stars: 5, topics: ["OAuth2 flows","JWT (access/refresh tokens)","API keys","session auth","RBAC/ABAC","OpenID Connect","Keycloak","Auth0"] },
+    { name: "Message Queues & Async", stars: 5, topics: ["pub/sub vs queue","at-least-once/exactly-once","dead letter queues","consumer groups","backpressure"] },
+    { name: "API Gateway", stars: 4, topics: ["routing","rate limiting","auth at gateway","Kong","AWS API Gateway","Nginx as gateway","Traefik"] },
+    { name: "Nginx / Traefik", stars: 4, topics: ["reverse proxy","load balancing","SSL termination","virtual hosts","rate limiting","Traefik dynamic config"] },
+  ]},
+  { section: "Databases", items: [
+    { name: "SQL (PostgreSQL)", stars: 5, topics: ["DDL/DML/DCL","joins (inner/outer/cross/self)","window functions","CTEs","subqueries","indexes (B-tree, GIN, GiST, partial)","EXPLAIN ANALYZE","transactions/ACID","stored procedures","triggers","partitioning","replication","pgvector","JSONB"] },
+    { name: "MongoDB", stars: 4, topics: ["BSON","CRUD ops","aggregation pipeline","indexes","schema design","transactions","change streams","Atlas","sharding"] },
+    { name: "Redis", stars: 5, topics: ["data structures (string/list/set/hash/sorted set)","pub/sub","streams","TTL/expiry","persistence (RDB/AOF)","clustering","Redis Stack","caching patterns","rate limiting","session store"] },
+    { name: "Elasticsearch", stars: 4, topics: ["inverted index","mapping","query DSL","aggregations","relevance scoring","full-text search","ELK stack","Kibana dashboards"] },
+    { name: "ClickHouse", stars: 3, topics: ["columnar storage","OLAP queries","MergeTree engine","materialized views","vs Redshift","vs BigQuery"] },
+    { name: "Neo4j (Graph DB)", stars: 2, topics: ["Cypher query language","graph modeling","traversals","relationship types","knowledge graphs","graph ML"] },
+    { name: "Cassandra", stars: 3, topics: ["wide-column store","partition key/clustering key","CQL","eventual consistency","CAP theorem","use cases"] },
+    { name: "Supabase", stars: 3, topics: ["Postgres backend","Auth","Storage","Realtime","Edge Functions","Row Level Security"] },
+    { name: "DynamoDB", stars: 4, topics: ["partition/sort keys","GSI/LSI","single-table design","streams","DAX (cache)","on-demand vs provisioned","TTL"] },
+    { name: "Vector Databases", stars: 5, topics: ["embeddings","similarity search (cosine/dot product/euclidean)","ANN algorithms (HNSW, IVF)","Pinecone","Qdrant","Weaviate","ChromaDB","pgvector","hybrid search","metadata filtering"] },
+  ]},
+  { section: "LangChain Ecosystem", items: [
+    { name: "LangChain", stars: 5, topics: ["chains","agents","tools","memory","document loaders","text splitters","retrievers","LLM wrappers","prompt templates","output parsers","callbacks","LCEL"] },
+    { name: "LangGraph", stars: 5, topics: ["state machines","graph nodes/edges","conditional routing","persistence","human-in-the-loop","multi-agent orchestration","checkpointing","streaming"] },
+    { name: "LangFlow", stars: 3, topics: ["visual pipeline builder","no-code agent building","component library","export to LangChain","self-hosted"] },
+    { name: "LangSmith", stars: 5, topics: ["tracing","debugging chains/agents","dataset management","evaluation","prompt hub","production monitoring","feedback loops"] },
+    { name: "LangServe", stars: 3, topics: ["deploy LangChain as REST API","FastAPI integration","playground UI","streaming endpoints"] },
+    { name: "LangMem", stars: 3, topics: ["long-term memory for agents","memory types (semantic/episodic/procedural)","memory consolidation","multi-session context"] },
+    { name: "LangFuse", stars: 4, topics: ["LLM observability","cost tracking","latency monitoring","evaluation scoring","prompt versioning","dataset curation","open-source"] },
+    { name: "LlamaIndex", stars: 4, topics: ["data connectors","indexing strategies","query engines","RAG pipelines","sub-question query","agents","workflows","multi-modal RAG"] },
+    { name: "DSPy", stars: 3, topics: ["programmatic prompting","signatures","modules","optimizers (BootstrapFewShot, MIPRO)","compiling prompts","vs manual prompting"] },
+    { name: "Haystack", stars: 3, topics: ["pipeline components","document stores","RAG","evaluation","Hayhooks (serving)"] },
+  ]},
+  { section: "MLOps", items: [
+    { name: "MLflow", stars: 5, topics: ["experiment tracking","run logging (params/metrics/artifacts)","model registry","serving","projects","autologging","comparison UI"] },
+    { name: "Weights & Biases (W&B)", stars: 5, topics: ["experiment tracking","sweeps (hyperparameter search)","artifacts","model registry","reports","W&B Tables","Weave (LLM tracing)"] },
+    { name: "DVC (Data Version Control)", stars: 4, topics: ["data versioning with Git","pipelines","remote storage (S3/GCS)","reproduce experiments","metrics tracking","lakeFS integration"] },
+    { name: "Kubeflow", stars: 4, topics: ["ML pipelines on Kubernetes","Katib (hyperparameter tuning)","KServe (model serving)","Notebooks","Pipelines SDK"] },
+    { name: "Apache Airflow", stars: 5, topics: ["DAGs","operators","sensors","task dependencies","XComs","scheduling","Airflow 2.x dynamic tasks","connections/variables","KubernetesExecutor"] },
+    { name: "Prefect", stars: 3, topics: ["flow/task decorators","deployments","work pools","scheduling","vs Airflow"] },
+    { name: "Dagster", stars: 3, topics: ["asset-based orchestration","software-defined assets","sensors/schedules","IOManagers","Dagster Cloud"] },
+    { name: "Amazon SageMaker", stars: 5, topics: ["training jobs","processing jobs","endpoints (real-time/batch)","Feature Store","Model Monitor","Pipelines","Studio","Ground Truth","JumpStart"] },
+    { name: "BentoML", stars: 3, topics: ["model packaging","bento building","serving (REST/gRPC)","containerization","scaling"] },
+    { name: "Triton Inference Server", stars: 3, topics: ["NVIDIA model serving","dynamic batching","multi-GPU","model ensemble","ONNX/TorchScript/TF backends"] },
+    { name: "vLLM", stars: 5, topics: ["LLM inference server","continuous batching","PagedAttention","OpenAI-compatible API","quantized models","multi-GPU inference"] },
+    { name: "Ollama", stars: 4, topics: ["local LLM serving","Modelfile","REST API","model management","quantization levels (Q4/Q8)"] },
+    { name: "ONNX", stars: 4, topics: ["model export (PyTorch/TF → ONNX)","ONNX Runtime","quantization","hardware optimization","cross-framework compatibility"] },
+    { name: "Feature Store", stars: 4, topics: ["Feast","Tecton","SageMaker Feature Store","online vs offline features","feature freshness","point-in-time joins"] },
+    { name: "Model Monitoring", stars: 5, topics: ["data drift","concept drift","prediction drift","Evidently AI","Arize AI","WhyLabs","SageMaker Model Monitor","alerting"] },
+    { name: "CI/CD for ML", stars: 5, topics: ["GitHub Actions for ML","model testing","data validation gates","automated retraining triggers","model versioning in CI","integration testing for APIs"] },
+    { name: "LLMOps", stars: 5, topics: ["prompt versioning","evaluation pipelines","hallucination detection","guardrails (NeMo, Guardrails.ai)","cost per query tracking","latency SLOs","A/B testing models","LangFuse / LangSmith in prod"] },
+  ]},
+  { section: "Data Engineering", items: [
+    { name: "Apache Kafka", stars: 5, topics: ["topics/partitions/offsets","producers/consumers","consumer groups","exactly-once semantics","Kafka Streams","Kafka Connect","Schema Registry (Avro/Protobuf)","ksqlDB","retention","Confluent Cloud"] },
+    { name: "Apache Spark / PySpark", stars: 5, topics: ["RDD vs DataFrame vs Dataset","transformations vs actions","lazy evaluation","partitioning","shuffle","Spark SQL","UDFs","structured streaming","checkpointing","Spark on K8s","Delta Lake"] },
+    { name: "dbt (data build tool)", stars: 5, topics: ["models (SQL)","sources","tests","snapshots","macros (Jinja)","lineage graph","dbt Core vs Cloud","incremental models","documentation"] },
+    { name: "Apache Flink", stars: 3, topics: ["stream processing","event time vs processing time","watermarks","stateful operators","exactly-once","Table API","Flink SQL"] },
+    { name: "Delta Lake / Iceberg / Hudi", stars: 4, topics: ["ACID on data lake","time travel","schema evolution","merge/upsert","partitioning","Lakehouse architecture","compaction"] },
+    { name: "Data Formats", stars: 5, topics: ["Parquet","Avro","ORC","JSON","CSV","Arrow","Protobuf","columnar vs row storage","compression (snappy/zstd/gzip)"] },
+    { name: "Data Quality & Validation", stars: 4, topics: ["Great Expectations","Soda Core","data contracts","schema validation","anomaly detection on data","data lineage"] },
+    { name: "Data Warehousing", stars: 4, topics: ["star schema","snowflake schema","fact/dimension tables","SCD (slowly changing dimensions)","Redshift","BigQuery","Snowflake","partitioning","clustering","materialized views"] },
+  ]},
+  { section: "Docker & Containers", items: [
+    { name: "Docker", stars: 5, topics: ["Dockerfile","layers & cache","multi-stage builds","networking (bridge/host/none)","volumes & bind mounts","docker-compose","health checks","container registries (ECR, DockerHub, GHCR)","image optimization","BuildKit"] },
+    { name: "Docker Compose", stars: 5, topics: ["multi-service setup","env files","depends_on","service discovery","volumes","profiles","local dev vs prod configs"] },
+    { name: "Container Security", stars: 4, topics: ["non-root user","read-only filesystem","image scanning (Trivy, Snyk)","secrets management","least privilege","SBOM"] },
+  ]},
+  { section: "Kubernetes", items: [
+    { name: "Kubernetes Core", stars: 5, topics: ["pods/nodes/clusters","deployments/replicasets","services (ClusterIP/NodePort/LoadBalancer)","namespaces","configmaps/secrets","resource requests/limits","liveness/readiness probes","rolling updates","labels & selectors"] },
+    { name: "Helm", stars: 4, topics: ["charts","templates","values.yaml","release management","chart repositories","hooks"] },
+    { name: "Kubernetes Networking", stars: 4, topics: ["Ingress","Ingress controllers (Nginx, Traefik)","CNI plugins","network policies","service mesh (Istio/Linkerd)","DNS in K8s"] },
+    { name: "Kubernetes Storage", stars: 3, topics: ["PersistentVolumes/PVCs","StorageClasses","dynamic provisioning","CSI drivers","StatefulSets"] },
+    { name: "Kubernetes Advanced", stars: 4, topics: ["HPA/VPA (autoscaling)","CRDs & operators","RBAC","admission webhooks","PodDisruptionBudgets","taints/tolerations","affinity/anti-affinity","EKS"] },
+    { name: "Kubeflow (ML on K8s)", stars: 4, topics: ["ML pipelines","notebook servers","distributed training","KServe","hyperparameter tuning"] },
+  ]},
+  { section: "Microservices", items: [
+    { name: "Microservices Patterns", stars: 5, topics: ["service decomposition","API gateway pattern","saga pattern (choreography/orchestration)","CQRS","event sourcing","circuit breaker","strangler fig","sidecar","service mesh"] },
+    { name: "Inter-service Communication", stars: 5, topics: ["sync (REST/gRPC)","async (Kafka/RabbitMQ/NATS)","event-driven architecture","choreography vs orchestration","idempotency","retry with backoff","outbox pattern"] },
+    { name: "RabbitMQ", stars: 4, topics: ["exchanges (direct/fanout/topic/headers)","queues/bindings","dead letter exchanges","message acknowledgment","prefetch","clustering"] },
+    { name: "NATS", stars: 3, topics: ["core NATS (fire-and-forget)","NATS JetStream (persistence)","subjects & subscriptions","request-reply pattern","vs Kafka"] },
+  ]},
+  { section: "AWS", items: [
+    { name: "AWS CLI & IAM", stars: 5, topics: ["CLI config & profiles","IAM users/roles/policies","assume role","STS","permission boundaries","least privilege","MFA","AWS Organizations"] },
+    { name: "EC2", stars: 5, topics: ["instance types","AMIs","security groups","key pairs","user data scripts","EBS volumes","Elastic IPs","placement groups","auto scaling groups","spot vs on-demand vs reserved"] },
+    { name: "S3", stars: 5, topics: ["buckets/objects/keys","versioning","lifecycle policies","presigned URLs","bucket policies vs ACLs","S3 Select","event notifications","multipart upload","storage classes (Standard/IA/Glacier)","Intelligent-Tiering"] },
+    { name: "Lambda", stars: 5, topics: ["event sources (API Gateway, S3, SQS, EventBridge)","execution context","cold starts","layers","concurrency & throttling","deployment packages","container image support","Lambda@Edge"] },
+    { name: "RDS / Aurora", stars: 5, topics: ["managed Postgres/MySQL","Multi-AZ","read replicas","snapshots","parameter groups","RDS Proxy","Aurora Serverless v2","Performance Insights"] },
+    { name: "SQS / SNS", stars: 5, topics: ["standard vs FIFO queues","visibility timeout","dead letter queue","long polling","SNS topics","fan-out pattern","message filtering"] },
+    { name: "CloudWatch", stars: 5, topics: ["metrics","logs","log groups/streams","alarms","dashboards","Log Insights (query)","CloudWatch Agent","Embedded Metric Format"] },
+    { name: "ECS / EKS", stars: 5, topics: ["ECS task definitions","Fargate vs EC2 launch type","services & clusters","EKS managed node groups","eksctl","ALB ingress controller","ECR integration"] },
+    { name: "API Gateway", stars: 5, topics: ["REST vs HTTP API","Lambda proxy integration","authorizers","stages/deployments","throttling","CORS","WebSocket APIs"] },
+    { name: "CloudFormation / CDK", stars: 4, topics: ["infrastructure as code","stacks/change sets","CDK constructs","CDK Pipelines","cfn-lint","SSM parameters"] },
+    { name: "DynamoDB", stars: 5, topics: ["partition/sort keys","GSI/LSI","single-table design","streams + Lambda","DAX","TTL","transactions","PartiQL"] },
+    { name: "Glue + Athena", stars: 4, topics: ["serverless ETL","crawlers","Glue catalog","Spark ETL jobs","Athena CTAS","partitioned queries on S3"] },
+    { name: "Bedrock", stars: 5, topics: ["managed LLMs (Claude, Titan, Llama, Mistral)","Knowledge Bases (RAG)","Agents","fine-tuning","Guardrails","model evaluation","API usage & pricing"] },
+    { name: "Secrets Manager / SSM", stars: 4, topics: ["storing secrets","rotation","cross-account access","SSM Parameter Store","env var injection in Lambda/ECS"] },
+    { name: "VPC & Networking", stars: 5, topics: ["subnets (public/private)","route tables","internet gateway","NAT gateway","security groups vs NACLs","VPC peering","PrivateLink","VPN / Direct Connect"] },
+    { name: "Kinesis", stars: 4, topics: ["Kinesis Data Streams","shards","Kinesis Firehose (delivery)","Kinesis Analytics (SQL on streams)","vs Kafka"] },
+    { name: "EventBridge", stars: 4, topics: ["event buses","rules & targets","event patterns","scheduled rules (cron)","cross-account events","schema registry"] },
+    { name: "Step Functions", stars: 4, topics: ["state machine","task states","parallel/choice/wait states","error handling","Express vs Standard workflows","vs Airflow"] },
+    { name: "CloudFront + Route 53", stars: 4, topics: ["CDN distribution","caching behaviors","OAC for S3","Lambda@Edge","Route53 DNS","health checks","routing policies"] },
+    { name: "AWS Cost Optimization (FinOps)", stars: 4, topics: ["Cost Explorer","Savings Plans","Reserved Instances","Spot strategies","rightsizing","Trusted Advisor","Compute Optimizer"] },
+  ]},
+  { section: "GCP", items: [
+    { name: "GCP Core Concepts", stars: 4, topics: ["projects/folders/org","IAM roles & service accounts","gcloud CLI","regions & zones","billing & quotas"] },
+    { name: "Compute Engine (GCE)", stars: 3, topics: ["VM instances","machine types","preemptible VMs","managed instance groups","startup scripts","snapshots"] },
+    { name: "GKE (Google Kubernetes Engine)", stars: 4, topics: ["Autopilot vs Standard","node pools","workload identity","Ingress","Cloud Load Balancing","GKE Autopilot scaling"] },
+    { name: "BigQuery", stars: 5, topics: ["serverless SQL","partitioning & clustering","nested/repeated fields","streaming inserts","scheduled queries","BQML (ML in SQL)","BigQuery Omni","pricing model"] },
+    { name: "Cloud Storage (GCS)", stars: 4, topics: ["buckets/objects","lifecycle rules","signed URLs","storage classes","event notifications (Pub/Sub)","HMAC keys"] },
+    { name: "Pub/Sub", stars: 4, topics: ["topics/subscriptions","push vs pull delivery","message ordering","dead letter topics","exactly-once delivery","vs Kafka"] },
+    { name: "Vertex AI", stars: 5, topics: ["training pipelines","AutoML","Feature Store","model registry","endpoints","Vertex Pipelines (Kubeflow)","Workbench","Vertex AI Search","Gemini API via Vertex"] },
+    { name: "Cloud Run", stars: 5, topics: ["serverless containers","auto-scaling to zero","concurrency","Cloud Run Jobs","traffic splitting","vs Lambda/Fargate"] },
+    { name: "Cloud Functions", stars: 3, topics: ["event-driven functions","Pub/Sub trigger","HTTP trigger","Gen 2 (based on Cloud Run)"] },
+    { name: "Dataflow", stars: 3, topics: ["Apache Beam on GCP","streaming & batch pipelines","windowing","vs Spark Streaming"] },
+    { name: "Dataproc", stars: 3, topics: ["managed Spark & Hadoop","cluster creation","job submission","autoscaling","Dataproc Serverless"] },
+    { name: "Looker / Looker Studio", stars: 2, topics: ["BI dashboards","LookML modeling","data exploration","embedding"] },
+  ]},
+  { section: "Azure", items: [
+    { name: "Azure Core", stars: 3, topics: ["subscriptions/resource groups","Azure CLI & PowerShell","Azure AD (Entra ID)","RBAC","regions & availability zones","Azure Resource Manager (ARM)"] },
+    { name: "Azure Compute", stars: 3, topics: ["Virtual Machines","Azure App Service","Azure Functions","Container Instances (ACI)","AKS (Azure Kubernetes Service)"] },
+    { name: "Azure Storage", stars: 3, topics: ["Blob Storage","Azure Files","Table Storage","Queue Storage","Data Lake Storage Gen2","SAS tokens"] },
+    { name: "Azure SQL / Cosmos DB", stars: 3, topics: ["Azure SQL Managed Instance","Cosmos DB (multi-model)","Cosmos DB APIs (NoSQL/Mongo/Cassandra)","partitioning","global distribution"] },
+    { name: "Azure Service Bus / Event Hub", stars: 3, topics: ["queues/topics","sessions","dead letter","Event Hub (Kafka-compatible)","Event Grid","vs SQS/SNS/Kafka"] },
+    { name: "Azure OpenAI Service", stars: 5, topics: ["GPT-4o / o-series models","embeddings","DALL-E","Azure-specific deployment","content filtering","private endpoints","vs direct OpenAI API"] },
+    { name: "Azure ML", stars: 4, topics: ["workspaces","compute clusters","pipelines","model registry","endpoints (real-time/batch)","AutoML","Prompt Flow (LLMOps)"] },
+    { name: "Azure DevOps", stars: 3, topics: ["Repos","Pipelines (CI/CD)","Boards","Artifacts","Test Plans","vs GitHub Actions"] },
+    { name: "Bicep / ARM Templates", stars: 2, topics: ["IaC for Azure","modules","parameters","deployment scopes","vs Terraform"] },
+  ]},
+  { section: "DevOps & CI/CD", items: [
+    { name: "Git Advanced", stars: 5, topics: ["branching strategies (GitFlow, trunk-based)","rebase vs merge","cherry-pick","stash","submodules","hooks","bisect","reflog","monorepo strategies"] },
+    { name: "GitHub Actions", stars: 5, topics: ["workflows/jobs/steps","triggers","matrix builds","secrets & environments","reusable workflows","self-hosted runners","OIDC (keyless auth to AWS/GCP)","GitHub Packages"] },
+    { name: "GitLab CI", stars: 3, topics: ["pipeline/stages/jobs","artifacts/caches","environments","GitLab Container Registry","merge request pipelines","GitLab Runners"] },
+    { name: "Terraform", stars: 5, topics: ["HCL syntax","providers","resources & data sources","state management (remote state, S3 backend)","modules","workspaces","import","taint/replace","Terragrunt","Terraform Cloud"] },
+    { name: "Ansible", stars: 3, topics: ["playbooks","roles","inventory","modules","idempotency","vault (secrets)","dynamic inventory","vs Terraform"] },
+    { name: "Prometheus + Grafana", stars: 5, topics: ["metrics collection","PromQL","alerting rules","alert manager","Grafana dashboards","datasources","Loki (logs)","Tempo (traces)","LGTM stack"] },
+    { name: "ELK Stack", stars: 4, topics: ["Elasticsearch","Logstash (ingestion)","Kibana (visualization)","Beats (agents)","OpenSearch (AWS fork)"] },
+    { name: "OpenTelemetry", stars: 5, topics: ["traces/metrics/logs unified","SDK instrumentation","auto-instrumentation","collectors","exporters (Jaeger, Zipkin, OTLP)","service maps"] },
+    { name: "Vault (HashiCorp)", stars: 4, topics: ["secrets engines","dynamic secrets","auth methods","leases & renewal","policies","K8s integration"] },
+  ]},
+  { section: "CUDA & GPU Computing", items: [
+    { name: "CUDA Fundamentals", stars: 3, topics: ["GPU architecture (SM, warps, threads)","CUDA C/C++ basics","kernel functions","thread hierarchy (grid/block/thread)","shared memory","memory coalescing","CUDA streams"] },
+    { name: "C++ for ML/Systems", stars: 3, topics: ["pointers & memory management","templates","STL","smart pointers","multithreading (std::thread)","RAII","PyTorch C++ (LibTorch)","pybind11"] },
+    { name: "GPU Memory Optimization", stars: 4, topics: ["VRAM management","gradient checkpointing","mixed precision (FP16/BF16)","tensor parallelism","pipeline parallelism","DeepSpeed","FSDP (PyTorch)"] },
+    { name: "Triton (OpenAI)", stars: 3, topics: ["Python GPU kernel programming","vs CUDA","custom attention kernels","Flash Attention internals"] },
+    { name: "Distributed Training", stars: 5, topics: ["data parallelism (DDP)","model parallelism","pipeline parallelism","tensor parallelism","ZeRO optimization","DeepSpeed","Megatron-LM","FSDP","NCCL"] },
+  ]},
+  { section: "Linux & OS", items: [
+    { name: "Linux Core", stars: 5, topics: ["filesystem hierarchy (FHS)","file permissions (chmod/chown)","users & groups","processes (ps/top/htop)","signals (kill/SIGTERM/SIGKILL)","cron jobs","systemd/services","package managers (apt/yum/dnf)","environment variables","shell scripting (bash)"] },
+    { name: "Bash Scripting", stars: 5, topics: ["variables","conditionals","loops","functions","pipes & redirection","xargs","awk/sed/grep","here-docs","trap","getopts","cron expressions"] },
+    { name: "OS Internals", stars: 3, topics: ["kernel space vs user space","system calls","memory management (virtual memory, paging)","process scheduling","IPC (pipes, sockets, shared memory)","file descriptors","signals"] },
+    { name: "Performance & Monitoring", stars: 4, topics: ["top/htop/glances","iostat/vmstat/sar","strace/ltrace","perf","flame graphs","disk I/O tuning","ulimits","sysctl"] },
+    { name: "Vim / Terminal Productivity", stars: 3, topics: ["vim modes","common commands","tmux","zsh/oh-my-zsh","dotfiles management","fzf","ripgrep"] },
+  ]},
+  { section: "Networking (CCNA Level)", items: [
+    { name: "Networking Fundamentals", stars: 5, topics: ["OSI model (7 layers)","TCP/IP model","IP addressing & subnetting (CIDR)","IPv4 vs IPv6","MAC addresses","ARP","DNS","DHCP","NAT/PAT"] },
+    { name: "TCP vs UDP", stars: 5, topics: ["connection-oriented vs connectionless","3-way handshake","flow control","congestion control","TCP states","UDP use cases (DNS, video streaming)"] },
+    { name: "Routing & Switching", stars: 3, topics: ["static routes","dynamic routing (OSPF, BGP basics)","VLANs","spanning tree","Ethernet","switches vs routers vs hubs"] },
+    { name: "HTTP/S & Web Protocols", stars: 5, topics: ["HTTP 1.1 vs HTTP/2 vs HTTP/3 (QUIC)","TLS/SSL handshake","certificates & CA","HTTPS","WebSockets","gRPC over HTTP/2","REST vs GraphQL transport"] },
+    { name: "Network Security Basics", stars: 4, topics: ["firewalls","IDS/IPS","VPN","mTLS","zero-trust networking","network segmentation","DDoS mitigation"] },
+    { name: "Cloud Networking", stars: 5, topics: ["VPC design","subnets","security groups","load balancers (L4/L7)","CDN","service mesh","PrivateLink","peering","DNS in cloud"] },
+  ]},
+  { section: "Cybersecurity", items: [
+    { name: "Security Fundamentals", stars: 4, topics: ["CIA triad","authentication vs authorization","zero trust","defense in depth","threat modeling (STRIDE)","security controls (preventive/detective/corrective)"] },
+    { name: "OWASP Top 10", stars: 5, topics: ["injection (SQLi, command injection)","broken auth","XSS","IDOR","security misconfiguration","SSRF","insecure deserialization","XXE","vulnerable components"] },
+    { name: "API Security", stars: 5, topics: ["rate limiting","input validation","JWT security","OAuth2 best practices","API key management","CORS","content security policy"] },
+    { name: "Cloud Security", stars: 5, topics: ["IAM least privilege","S3 bucket security","secrets management","VPC security","encryption at rest/transit","CSPM tools","CloudTrail auditing","GuardDuty"] },
+    { name: "Penetration Testing Basics", stars: 3, topics: ["recon (OSINT)","vulnerability scanning (Nmap, Nessus)","Burp Suite","Metasploit basics","CTF challenges","responsible disclosure"] },
+    { name: "Cryptography", stars: 4, topics: ["symmetric vs asymmetric","AES/RSA/ECC","hashing (SHA-256, bcrypt, argon2)","digital signatures","PKI & certificates","TLS internals","key management"] },
+    { name: "Container & K8s Security", stars: 4, topics: ["image scanning","pod security standards","network policies","RBAC in K8s","secrets management","Falco (runtime security)"] },
+    { name: "LLM Security", stars: 4, topics: ["prompt injection","jailbreaking","data poisoning","model inversion attacks","guardrails","output filtering","PII detection"] },
+  ]},
+  { section: "Site Reliability Engineering", items: [
+    { name: "SRE Principles", stars: 5, topics: ["SLI/SLO/SLA","error budgets","toil reduction","blameless postmortems","incident management","runbooks","on-call practices","change management"] },
+    { name: "Observability", stars: 5, topics: ["3 pillars: metrics/logs/traces","structured logging","distributed tracing (Jaeger, Zipkin)","OpenTelemetry","Prometheus","Grafana","alert fatigue reduction","SLO-based alerting"] },
+    { name: "Incident Management", stars: 5, topics: ["incident severity levels","on-call rotation (PagerDuty/OpsGenie)","war room communication","RCA & postmortem","runbooks","incident playbooks"] },
+    { name: "Chaos Engineering", stars: 3, topics: ["Chaos Monkey","Gremlin","LitmusChaos (K8s)","fault injection","steady-state hypothesis","game days"] },
+    { name: "High Availability & DR", stars: 5, topics: ["RPO/RTO","active-active vs active-passive","data replication","blue-green / canary / rolling deployments","circuit breakers","bulkheads","multi-region architecture"] },
+    { name: "Performance Engineering", stars: 4, topics: ["load testing (k6, Locust, JMeter)","profiling","bottleneck analysis","caching strategies","connection pooling","horizontal vs vertical scaling","autoscaling"] },
+    { name: "Go (Golang) for SRE/DevOps", stars: 4, topics: ["goroutines/channels","error handling","CLI tools (Cobra)","HTTP server (net/http)","Docker & K8s tooling","fast compilation","static binaries"] },
+  ]},
+  { section: "System Design", items: [
+    { name: "System Design Fundamentals", stars: 5, topics: ["functional vs non-functional requirements","capacity estimation","scalability (vertical/horizontal)","availability (9s)","consistency models","CAP theorem","PACELC theorem"] },
+    { name: "Design Patterns", stars: 5, topics: ["SOLID principles","creational (singleton, factory, builder)","structural (adapter, proxy, decorator)","behavioral (observer, strategy, command)","distributed patterns (circuit breaker, bulkhead, retry, sidecar)"] },
+    { name: "Caching Strategies", stars: 5, topics: ["cache-aside","write-through","write-behind","read-through","cache invalidation","CDN caching","Redis patterns","TTL strategies","thundering herd"] },
+    { name: "Database Sharding & Replication", stars: 5, topics: ["horizontal sharding","consistent hashing","replication lag","leader-follower","multi-leader","leaderless","CRDT"] },
+    { name: "Load Balancing", stars: 5, topics: ["L4 vs L7","round-robin/least connections/ip-hash","sticky sessions","health checks","ALB/NLB on AWS","NGINX upstream","global load balancing"] },
+    { name: "Distributed Systems Theory", stars: 5, topics: ["consensus (Raft, Paxos)","leader election","vector clocks","distributed locks","idempotency keys","2-phase commit","saga pattern","eventual consistency"] },
+    { name: "Real-world System Designs", stars: 5, topics: ["URL shortener","rate limiter","notification system","search engine","YouTube/Netflix (video streaming)","Twitter/Instagram feed","WhatsApp (chat)","Uber (geolocation)","Google Docs (CRDT)","payment system"] },
+    { name: "API Design", stars: 5, topics: ["REST best practices","backward compatibility","versioning strategies","pagination","error responses","idempotent endpoints","OpenAPI spec","contract testing"] },
+  ]},
+  { section: "System Architecture", items: [
+    { name: "Architecture Patterns", stars: 5, topics: ["monolith vs microservices","modular monolith","event-driven architecture","CQRS + Event Sourcing","hexagonal architecture","clean architecture","layered architecture","serverless architecture"] },
+    { name: "Data Architecture", stars: 5, topics: ["Data Warehouse vs Data Lake vs Lakehouse","Lambda architecture","Kappa architecture","medallion architecture (Bronze/Silver/Gold)","data mesh","data contracts","data catalog (DataHub, Amundsen)"] },
+    { name: "Cloud Architecture Patterns", stars: 5, topics: ["multi-AZ","multi-region","disaster recovery tiers","lift-and-shift vs cloud-native","FinOps","well-architected framework","landing zones"] },
+    { name: "Scalability Patterns", stars: 5, topics: ["async processing","queue-based load leveling","competing consumers","throttling","geode pattern","fan-out/fan-in","materialized views"] },
+    { name: "Messaging Architecture", stars: 5, topics: ["point-to-point vs pub-sub","event streaming vs event queuing","exactly-once semantics","outbox pattern","transactional messaging","message ordering"] },
+    { name: "Security Architecture", stars: 5, topics: ["zero-trust model","network segmentation","identity-first security","secrets management","encryption strategies","secure SDLC","threat modeling"] },
+  ]},
+  { section: "AI Architecture", items: [
+    { name: "RAG (Retrieval Augmented Generation)", stars: 5, topics: ["naive RAG","advanced RAG (re-ranking, query rewriting)","modular RAG","chunking strategies","embedding models","vector search","hybrid search","contextual compression","parent-child chunking","graph RAG"] },
+    { name: "LLM Application Architecture", stars: 5, topics: ["prompt chaining","multi-agent systems","human-in-the-loop","tool use / function calling","structured output","guardrails","memory systems (short/long-term)","LangGraph state machines"] },
+    { name: "Multi-Agent Systems", stars: 5, topics: ["agent roles (planner, executor, critic)","agent communication protocols","AutoGen","CrewAI","LangGraph multi-agent","memory sharing between agents","orchestrator vs worker agents"] },
+    { name: "AI Inference Architecture", stars: 5, topics: ["latency vs throughput tradeoffs","batching strategies","streaming responses (SSE)","model serving (vLLM, Triton, BentoML)","GPU vs CPU inference","quantization for inference","semantic cache","KV cache management"] },
+    { name: "AI Cost Optimization", stars: 5, topics: ["token counting","prompt compression","model routing (small vs large model)","caching repeated queries","batch API","prompt caching (Anthropic)","semantic caching","cost per query tracking"] },
+    { name: "AI Safety & Reliability", stars: 4, topics: ["hallucination mitigation","factuality checking","output validation","NeMo Guardrails","Guardrails.ai","prompt injection defense","PII detection & masking","bias detection"] },
+    { name: "Agentic Workflows", stars: 5, topics: ["ReAct (reasoning + acting)","Reflexion","Tree of Thoughts","Plan-and-Execute","MRKL","tool selection","memory retrieval in agents","agent evaluation metrics"] },
+    { name: "AI Evaluation (Evals)", stars: 5, topics: ["task-specific metrics","LLM-as-judge","RAGAS (RAG evaluation)","BLEU/ROUGE/BERTScore","human evaluation","adversarial testing","regression testing","eval dataset curation"] },
+    { name: "Vector Search Architecture", stars: 5, topics: ["ANN algorithms (HNSW, IVF, PQ)","index types","dimensionality","embedding models (text-embedding-3, BGE, E5)","late interaction (ColBERT)","multi-vector","sparse + dense hybrid (BM25 + vector)"] },
+    { name: "Fine-tuning Architecture", stars: 4, topics: ["when to fine-tune vs RAG vs prompt engineering","data preparation pipeline","instruction dataset format","LoRA rank selection","evaluation during training","model merging","GGUF quantization for deployment"] },
+  ]},
+  { section: "React (Optional)", items: [
+    { name: "React Core", stars: 4, topics: ["JSX","components (functional)","useState/useEffect/useContext/useRef/useMemo/useCallback","React hooks rules","custom hooks","event handling","forms (controlled/uncontrolled)","conditional rendering","list rendering & keys"] },
+    { name: "React Ecosystem", stars: 3, topics: ["React Router v6","Zustand / Redux Toolkit","React Query / TanStack Query","Axios / fetch","React Hook Form","Zod","Context API"] },
+    { name: "Next.js", stars: 4, topics: ["App Router","SSR/SSG/ISR","Server Components","API routes","middleware","Image optimization","Vercel deployment"] },
+    { name: "Frontend Testing", stars: 3, topics: ["Jest","React Testing Library","Playwright (E2E)","Vitest","MSW (mock API)"] },
+    { name: "Styling", stars: 3, topics: ["Tailwind CSS","CSS Modules","styled-components","shadcn/ui","responsive design","CSS Grid/Flexbox"] },
+  ]},
+];
+
+const sections = [...new Set(data.map(d => d.section))];
+let activeFilter = "All";
+let query = "";
+
+function starsHtml(n) {
+  let h = "";
+  for (let i = 1; i <= 5; i++) {
+    h += `<span style="color:${i <= n ? '#e6a817' : '#ddd6cc'}">★</span>`;
+  }
+  return h;
+}
+
+function renderFilters() {
+  const row = document.getElementById("filterRow");
+  const all = ["All", ...sections];
+  row.innerHTML = all.map(f =>
+    `<button class="chip ${f === activeFilter ? 'active' : ''}" onclick="setFilter(this,'${f.replace(/'/g,"\\'")}')"> ${f}</button>`
+  ).join("");
+}
+
+function setFilter(el, f) {
+  activeFilter = f;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  renderMain();
+}
+
+function renderMain() {
+  query = document.getElementById("searchInput").value.toLowerCase().trim();
+  const container = document.getElementById("main");
+  let html = "";
+  let totalItems = 0;
+  let totalSections = 0;
+
+  data.forEach((sec, si) => {
+    if (activeFilter !== "All" && sec.section !== activeFilter) return;
+
+    const filtered = sec.items.filter(item => {
+      if (!query) return true;
+      return item.name.toLowerCase().includes(query) ||
+        item.topics.some(t => t.toLowerCase().includes(query));
+    });
+
+    if (!filtered.length) return;
+    totalItems += filtered.length;
+    totalSections++;
+
+    html += `<div class="section" id="s${si}">
+      <div class="section-header" onclick="toggleSection('s${si}')">
+        <div class="section-header-left">
+          <div class="section-dot"></div>
+          <span class="section-name">${sec.section}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="section-count">${filtered.length} topics</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="section-body">`;
+
+    filtered.forEach(item => {
+      const tags = item.topics.map(t => {
+        const hl = query && t.toLowerCase().includes(query);
+        return `<span class="tag${hl ? ' highlight' : ''}">${t}</span>`;
+      }).join("");
+
+      html += `<div class="item">
+        <div class="item-star-col">
+          <div class="stars-display">${starsHtml(item.stars)}</div>
+          <span class="star-num">${item.stars}/5</span>
+        </div>
+        <div class="item-content">
+          <div class="item-name">${item.name}</div>
+          <div class="tags-wrap">${tags}</div>
+        </div>
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  if (!html) html = `<div class="empty">Nothing matched "${query}" — try a different search.</div>`;
+
+  container.innerHTML = html;
+  document.getElementById("countBadge").textContent =
+    `${totalItems} items across ${totalSections} domain${totalSections !== 1 ? 's' : ''}`;
+}
+
+function toggleSection(id) {
+  document.getElementById(id).classList.toggle("collapsed");
+}
+
+renderFilters();
+renderMain();
+</script>
+</body>
+</html>

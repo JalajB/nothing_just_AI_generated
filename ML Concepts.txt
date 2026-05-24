@@ -1,0 +1,72 @@
+Machine Learning
+│
+├── Supervised Learning
+│   │
+│   ├── Classification
+│   │   ├── Logistic Regression
+│   │   ├── Decision Trees
+│   │   ├── Random Forest
+│   │   ├── Support Vector Machine (SVM)
+│   │   ├── K-Nearest Neighbors (KNN)
+│   │   ├── Naive Bayes
+│   │   ├── Neural Networks
+│   │   └── Gradient Boosting
+│   │
+│   └── Regression
+│       ├── Linear Regression
+│       ├── Polynomial Regression
+│       ├── Ridge/Lasso Regression
+│       ├── Decision Tree Regressor
+│       ├── Random Forest Regressor
+│       ├── Support Vector Regression (SVR)
+│       ├── KNN Regressor
+│       ├── Neural Networks
+│       └── Gradient Boosting Regressor
+│
+├── Unsupervised Learning
+│   │
+│   ├── Clustering
+│   │   ├── K-Means
+│   │   ├── Hierarchical Clustering
+│   │   ├── DBSCAN
+│   │   ├── Gaussian Mixture Models (GMM)
+│   │   └── Mean Shift
+│   │
+│   ├── Dimensionality Reduction
+│   │   ├── PCA
+│   │   ├── t-SNE
+│   │   ├── UMAP
+│   │   └── Autoencoders
+│   │
+│   └── Association Rule Learning
+│       ├── Apriori
+│       └── Eclat
+│
+├── Semi-Supervised Learning
+│   ├── Self-Training
+│   ├── Label Propagation
+│   └── Pseudo-Labeling
+│
+├── Reinforcement Learning
+│   │
+│   ├── Value-Based
+│   │   ├── Q-Learning
+│   │   └── Deep Q Network (DQN)
+│   │
+│   ├── Policy-Based
+│   │   ├── Policy Gradient
+│   │   └── PPO
+│   │
+│   └── Actor-Critic Methods
+│       ├── A2C
+│       └── DDPG
+│
+└── Deep Learning
+    │
+    ├── Feedforward Neural Networks (ANN)
+    ├── Convolutional Neural Networks (CNN)
+    ├── Recurrent Neural Networks (RNN)
+    ├── LSTM / GRU
+    ├── Transformers
+    ├── Autoencoders
+    └── GANs

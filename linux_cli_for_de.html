@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux CLI → Data Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --surface: #111318;
+    --surface2: #181c23;
+    --border: #1e2330;
+    --accent: #00e5a0;
+    --accent2: #ff6b35;
+    --accent3: #4d9fff;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --green: #22c55e;
+    --yellow: #eab308;
+    --red: #ef4444;
+    --purple: #a78bfa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    padding: 60px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .header-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* PROGRESS / TOC */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 48px;
+  }
+
+  .toc-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--surface);
+    text-decoration: none;
+  }
+
+  .toc-item:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,229,160,0.05);
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 56px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.2);
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .section-desc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    padding-left: 4px;
+    border-left: 2px solid var(--border);
+    padding-left: 12px;
+  }
+
+  /* COMMAND GRID */
+  .cmd-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+  }
+
+  .cmd-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cmd-card:hover {
+    border-color: rgba(0,229,160,0.3);
+    background: var(--surface2);
+  }
+
+  .cmd-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px; height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .cmd-card:hover::before { opacity: 1; }
+
+  .cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+
+  .cmd-desc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .cmd-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .tag-essential { background: rgba(0,229,160,0.1); color: var(--accent); }
+  .tag-important { background: rgba(255,107,53,0.1); color: var(--accent2); }
+  .tag-advanced  { background: rgba(77,159,255,0.1); color: var(--accent3); }
+  .tag-de        { background: rgba(167,139,250,0.1); color: var(--purple); }
+
+  /* WIDE CARD */
+  .cmd-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.9;
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+
+  .code-block .comment { color: var(--text-muted); }
+  .code-block .keyword { color: var(--accent2); }
+  .code-block .cmd-text { color: var(--accent); }
+  .code-block .str { color: var(--yellow); }
+  .code-block .flag { color: var(--accent3); }
+
+  /* ALERT BOX */
+  .alert {
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .alert-info { background: rgba(77,159,255,0.07); border: 1px solid rgba(77,159,255,0.2); color: var(--accent3); }
+  .alert-warn { background: rgba(234,179,8,0.07);  border: 1px solid rgba(234,179,8,0.2);  color: var(--yellow); }
+  .alert-tip  { background: rgba(0,229,160,0.06);  border: 1px solid rgba(0,229,160,0.15); color: var(--accent); }
+
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* CHEATSHEET TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+
+  td:first-child {
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tr:hover td {
+    background: var(--surface2);
+  }
+
+  /* PIPELINE FLOW */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .pipe-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    border-radius: 4px;
+    color: var(--text-dim);
+  }
+
+  .pipe-arrow {
+    color: var(--accent);
+    font-size: 18px;
+    margin: 0 8px;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 640px) {
+    .cmd-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-tag">Data Engineering Prerequisite</div>
+    <h1>Linux CLI<br><span>for DE</span></h1>
+    <p class="subtitle">
+      # Every command a data engineer actually uses<br>
+      # No sysadmin fluff. Pure practical coverage.
+    </p>
+  </header>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a class="toc-item" href="#nav">01 Navigation</a>
+    <a class="toc-item" href="#files">02 Files & Dirs</a>
+    <a class="toc-item" href="#view">03 Viewing Data</a>
+    <a class="toc-item" href="#permissions">04 Permissions</a>
+    <a class="toc-item" href="#process">05 Processes</a>
+    <a class="toc-item" href="#networking">06 Network & SSH</a>
+    <a class="toc-item" href="#pipes">07 Pipes & Redirects</a>
+    <a class="toc-item" href="#search">08 Search & Filter</a>
+    <a class="toc-item" href="#scripts">09 Shell Scripting</a>
+    <a class="toc-item" href="#scheduling">10 Cron & Scheduling</a>
+    <a class="toc-item" href="#env">11 Env & Config</a>
+    <a class="toc-item" href="#de-patterns">12 DE Patterns</a>
+  </div>
+
+  <!-- ===================== 01 NAVIGATION ===================== -->
+  <section class="section" id="nav">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Navigation</h2>
+    </div>
+    <p class="section-desc"># Moving around the filesystem — muscle memory territory</p>
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd">pwd</div>
+        <div class="cmd-desc">Print working directory. Always run this if you're lost.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">cd /path/to/dir</div>
+        <div class="cmd-desc">Change directory. <code>cd ~</code> = home, <code>cd -</code> = previous dir, <code>cd ..</code> = up one level.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">ls -lah</div>
+        <div class="cmd-desc">List files. -l = long format, -a = hidden files, -h = human readable sizes. Use daily.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">tree -L 2</div>
+        <div class="cmd-desc">Visual directory tree 2 levels deep. Great for understanding project structure.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">find /path -name "*.csv"</div>
+        <div class="cmd-desc">Find files by name pattern. DE use: locate all CSV/Parquet/JSON files in a data lake dir.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">du -sh /data/*</div>
+        <div class="cmd-desc">Disk usage of each item in /data. Essential for checking data file sizes before loading.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">df -h</div>
+        <div class="cmd-desc">Show disk free space. Run before large ingestion jobs to avoid out-of-disk crashes.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 FILES & DIRS ===================== -->
+  <section class="section" id="files">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Files & Directories</h2>
+    </div>
+    <p class="section-desc"># Creating, moving, copying, deleting — daily ops</p>
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd">mkdir -p /data/raw/2024/01</div>
+        <div class="cmd-desc">Create directory + all parents. -p means no error if exists. DE standard for partition dirs.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">cp -r source/ dest/</div>
+        <div class="cmd-desc">Copy files/dirs recursively. -r needed for directories.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">mv file.csv /data/processed/</div>
+        <div class="cmd-desc">Move or rename files. Also use for renaming: <code>mv old.csv new.csv</code></div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">rm -rf /tmp/staging/*</div>
+        <div class="cmd-desc">Delete files. -r = recursive, -f = force. <strong>Be careful</strong>. No recycle bin.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">touch file.py</div>
+        <div class="cmd-desc">Create empty file or update timestamp. Useful for creating placeholder files.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">ln -s /data/raw raw_link</div>
+        <div class="cmd-desc">Symbolic link. Use when you want a short alias to a deep data path.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">rsync -avz src/ dest/</div>
+        <div class="cmd-desc">Fast, resumable file sync. Better than cp for large data transfers. Works over SSH too.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">tar -czf archive.tar.gz /data/</div>
+        <div class="cmd-desc">Compress directory. -c = create, -z = gzip, -f = filename. <code>-xzf</code> to extract.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">gzip / gunzip file.csv</div>
+        <div class="cmd-desc">Compress/decompress individual files. Parquet is already compressed but CSV often isn't.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 VIEWING DATA ===================== -->
+  <section class="section" id="view">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Viewing Data Files</h2>
+    </div>
+    <p class="section-desc"># Inspecting files without opening them — critical for large datasets</p>
+
+    <div class="alert alert-tip">
+      <span class="alert-icon">⚡</span>
+      <span>Never <code>cat</code> a large file directly. Use <code>head</code>, <code>tail</code>, or <code>less</code> to preview without loading everything into memory.</span>
+    </div>
+
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd">cat file.txt</div>
+        <div class="cmd-desc">Print entire file. Only use on small config files. Don't use on data files.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">head -n 20 data.csv</div>
+        <div class="cmd-desc">First 20 lines. First thing you run on a new dataset to see schema/structure.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">tail -n 50 data.csv</div>
+        <div class="cmd-desc">Last 50 lines. Also <code>tail -f logfile.log</code> to follow live logs in real time.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">less +F large_file.log</div>
+        <div class="cmd-desc">Scroll through large files. +F = follow mode like tail -f. q to quit.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">wc -l data.csv</div>
+        <div class="cmd-desc">Count lines. Quick row count on a CSV before loading into DB. Subtract 1 for header.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">wc -c file.json</div>
+        <div class="cmd-desc">File size in bytes. Quick sanity check: is this file suspiciously small/empty?</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">cut -d',' -f1,3 data.csv</div>
+        <div class="cmd-desc">Extract specific columns from CSV. -d = delimiter, -f = field numbers. Quick column preview.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">awk -F',' '{print $2}' data.csv</div>
+        <div class="cmd-desc">More powerful column extraction. Can add conditions: <code>awk '$3 > 100'</code> to filter rows.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">sort -t',' -k2 data.csv</div>
+        <div class="cmd-desc">Sort CSV by column 2. -t = delimiter. Add -n for numeric sort, -r for reverse.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">uniq -c sorted.txt</div>
+        <div class="cmd-desc">Count unique values. Must sort first. Good for quick frequency counts on a column.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 PERMISSIONS ===================== -->
+  <section class="section" id="permissions">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Permissions & Ownership</h2>
+    </div>
+    <p class="section-desc"># Scripts won't run, files won't write — 90% of permission issues explained here</p>
+
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd">chmod +x script.py</div>
+        <div class="cmd-desc">Make file executable. Required before running any script directly as ./script.py</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">chmod 755 script.sh</div>
+        <div class="cmd-desc">Owner: rwx, Group: r-x, Others: r-x. Standard for scripts. 644 for data files.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">chown user:group file</div>
+        <div class="cmd-desc">Change file owner. Needed when files are created by root but run by app user.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">sudo command</div>
+        <div class="cmd-desc">Run as superuser. Install packages, write to system dirs. Use carefully.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">whoami / id</div>
+        <div class="cmd-desc">Current user / user's groups. Run when you get permission denied to see who you are.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">ls -la</div>
+        <div class="cmd-desc">Shows permissions: -rwxr-xr-x. First char = type, next 9 = owner/group/other rwx.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+    </div>
+
+    <div class="code-block">
+<span class="comment"># Permission notation cheatsheet</span>
+<span class="cmd-text">r</span> = read (4)   <span class="cmd-text">w</span> = write (2)   <span class="cmd-text">x</span> = execute (1)
+
+<span class="comment"># chmod 764 = rwx rw- r--</span>
+<span class="str">7</span> = rwx (owner)   <span class="str">6</span> = rw- (group)   <span class="str">4</span> = r-- (others)
+    </div>
+  </section>
+
+  <!-- ===================== 05 PROCESSES ===================== -->
+  <section class="section" id="process">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Processes & Jobs</h2>
+    </div>
+    <p class="section-desc"># Running jobs, monitoring them, keeping them alive — Spark & Airflow territory</p>
+
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd">ps aux | grep spark</div>
+        <div class="cmd-desc">List all processes, filter for "spark". See if your job is running, its PID, CPU/mem usage.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">top / htop</div>
+        <div class="cmd-desc">Live process monitor. htop is better (colors, scroll). Check CPU/RAM during heavy jobs.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">kill -9 PID</div>
+        <div class="cmd-desc">Force kill a process by PID. Use when a job hangs. Get PID from ps or top.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">nohup python job.py &</div>
+        <div class="cmd-desc">Run process in background, immune to hangup. Keeps running after you close SSH session.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">python job.py > out.log 2>&1 &</div>
+        <div class="cmd-desc">Run in background, redirect stdout+stderr to log file. DE standard for long-running jobs.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">jobs / fg / bg</div>
+        <div class="cmd-desc">List background jobs / bring to foreground / send to background. Ctrl+Z pauses a job.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">screen / tmux</div>
+        <div class="cmd-desc">Terminal multiplexer. Detach sessions that survive SSH disconnection. Use tmux for long ETL jobs.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">wait $PID</div>
+        <div class="cmd-desc">Wait for a background process to finish before continuing. Useful in shell scripts for parallelism.</div>
+        <span class="cmd-tag tag-advanced">advanced</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 06 NETWORK & SSH ===================== -->
+  <section class="section" id="networking">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Network & SSH</h2>
+    </div>
+    <p class="section-desc"># Connecting to remote servers, transferring data — core DE workflow</p>
+
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd">ssh user@host</div>
+        <div class="cmd-desc">Connect to remote server. You'll do this constantly to connect to cloud VMs, data clusters.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">ssh -i key.pem user@ec2-ip</div>
+        <div class="cmd-desc">SSH with private key. AWS, GCP instances typically need a .pem key file.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">scp file.csv user@host:/data/</div>
+        <div class="cmd-desc">Secure copy to remote. Opposite: <code>scp user@host:/data/file.csv .</code> to download.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">rsync -avz -e ssh src/ user@host:/dest/</div>
+        <div class="cmd-desc">Sync files to remote over SSH. Resumes if interrupted — better than scp for large data.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">curl -O https://data.source.com/file.csv</div>
+        <div class="cmd-desc">Download file from URL. -O = save with original name. Add -H for auth headers (APIs).</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">wget https://url/file.gz</div>
+        <div class="cmd-desc">Download files. wget handles retries better than curl for large files.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">netstat -tlnp / ss -tlnp</div>
+        <div class="cmd-desc">See listening ports. Check if Postgres (5432), Kafka (9092), Spark (4040) are running.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">ping / traceroute host</div>
+        <div class="cmd-desc">Check connectivity to remote host. Basic debugging when data source is unreachable.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">ssh -L 5432:localhost:5432 user@host</div>
+        <div class="cmd-desc">SSH tunnel — forward remote DB port to local. Access remote Postgres from local DBeaver.</div>
+        <span class="cmd-tag tag-advanced">advanced</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 PIPES & REDIRECTS ===================== -->
+  <section class="section" id="pipes">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Pipes & Redirects</h2>
+    </div>
+    <p class="section-desc"># Chaining commands — this is where Linux gets powerful for data work</p>
+
+    <div class="alert alert-tip">
+      <span class="alert-icon">💡</span>
+      <span>Think of <code>|</code> as a pipe that passes output of one command as input to the next — like chaining transformation steps in a mini pipeline.</span>
+    </div>
+
+    <table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td>|</td><td>Pipe stdout to next command</td><td>cat data.csv | head -5</td></tr>
+      <tr><td>&gt;</td><td>Redirect stdout to file (overwrite)</td><td>python etl.py &gt; output.log</td></tr>
+      <tr><td>&gt;&gt;</td><td>Append stdout to file</td><td>echo "done" &gt;&gt; run.log</td></tr>
+      <tr><td>2&gt;</td><td>Redirect stderr to file</td><td>python job.py 2&gt; errors.log</td></tr>
+      <tr><td>2&gt;&1</td><td>Merge stderr into stdout</td><td>python job.py &gt; all.log 2&gt;&1</td></tr>
+      <tr><td>&lt;</td><td>Read stdin from file</td><td>psql db &lt; schema.sql</td></tr>
+      <tr><td>&amp;&amp;</td><td>Run next only if previous succeeded</td><td>mkdir /data &amp;&amp; cd /data</td></tr>
+      <tr><td>||</td><td>Run next only if previous failed</td><td>ping host || echo "unreachable"</td></tr>
+      <tr><td>;</td><td>Run sequentially regardless</td><td>cmd1 ; cmd2 ; cmd3</td></tr>
+    </table>
+
+    <div class="code-block">
+<span class="comment"># Real DE examples using pipes</span>
+
+<span class="comment"># Count rows in a gzipped CSV without unzipping</span>
+<span class="cmd-text">zcat</span> data.csv.gz | <span class="cmd-text">wc -l</span>
+
+<span class="comment"># Get unique values in column 3, sorted, with count</span>
+<span class="cmd-text">cut</span> <span class="flag">-d','</span> <span class="flag">-f3</span> data.csv | <span class="cmd-text">sort</span> | <span class="cmd-text">uniq -c</span> | <span class="cmd-text">sort -rn</span> | <span class="cmd-text">head -10</span>
+
+<span class="comment"># Find and delete all .tmp files older than 7 days</span>
+<span class="cmd-text">find</span> /tmp <span class="flag">-name</span> <span class="str">"*.tmp"</span> <span class="flag">-mtime +7</span> | <span class="cmd-text">xargs rm -f</span>
+
+<span class="comment"># Run SQL file and save output</span>
+<span class="cmd-text">psql</span> <span class="flag">-U</span> user <span class="flag">-d</span> mydb <span class="flag">-f</span> query.sql > results.csv
+    </div>
+  </section>
+
+  <!-- ===================== 08 SEARCH & FILTER ===================== -->
+  <section class="section" id="search">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Search & Filter</h2>
+    </div>
+    <p class="section-desc"># grep, find, awk — debugging logs and filtering data</p>
+
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd">grep "ERROR" app.log</div>
+        <div class="cmd-desc">Find lines containing "ERROR". First command to run when debugging a failed pipeline job.</div>
+        <span class="cmd-tag tag-essential">essential</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">grep -r "connection" /etc/</div>
+        <div class="cmd-desc">Recursive grep in directory. Find config settings across all files in /etc/.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">grep -n -i "null" data.csv</div>
+        <div class="cmd-desc">-n = show line numbers, -i = case insensitive. Find NULL values in data files.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">grep -v "^#" config.cfg</div>
+        <div class="cmd-desc">-v = invert match. Show all non-comment lines in a config file.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">grep -c "SUCCESS" job.log</div>
+        <div class="cmd-desc">Count matching lines. How many records processed successfully? Quick job stat.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">awk '$5 > 1000 {print $0}' data.csv</div>
+        <div class="cmd-desc">Filter rows where column 5 > 1000. Basic data filtering without Python.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">sed 's/old/new/g' file.txt</div>
+        <div class="cmd-desc">Find and replace. Useful for fixing delimiters, replacing values in data files before loading.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">find . -name "*.log" -mtime -1</div>
+        <div class="cmd-desc">Find .log files modified in last 1 day. Check what ran recently.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 09 SHELL SCRIPTING ===================== -->
+  <section class="section" id="scripts">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Shell Scripting</h2>
+    </div>
+    <p class="section-desc"># Automating repetitive tasks — writing bash scripts for ETL orchestration</p>
+
+    <div class="alert alert-info">
+      <span class="alert-icon">ℹ</span>
+      <span>You don't need to master bash scripting for DE. Know enough to read existing scripts and write simple automation. Python handles the heavy logic.</span>
+    </div>
+
+    <div class="code-block">
+<span class="comment">#!/bin/bash</span>
+<span class="comment"># Shebang line — tells OS to use bash to run this script</span>
+
+<span class="comment"># Variables</span>
+<span class="cmd-text">DATE</span>=<span class="str">$(date +%Y-%m-%d)</span>          <span class="comment"># capture command output into variable</span>
+<span class="cmd-text">DATA_DIR</span>=<span class="str">"/data/raw/$DATE"</span>       <span class="comment"># string interpolation</span>
+<span class="cmd-text">ROW_COUNT</span>=<span class="str">$(wc -l < data.csv)</span>   <span class="comment"># store command output</span>
+
+<span class="comment"># Conditionals</span>
+<span class="keyword">if</span> [ -f <span class="str">"$DATA_DIR/data.csv"</span> ]; <span class="keyword">then</span>
+    <span class="cmd-text">echo</span> <span class="str">"File exists, processing..."</span>
+<span class="keyword">elif</span> [ -d <span class="str">"$DATA_DIR"</span> ]; <span class="keyword">then</span>
+    <span class="cmd-text">echo</span> <span class="str">"Dir exists but file missing"</span>
+<span class="keyword">else</span>
+    <span class="cmd-text">mkdir -p</span> <span class="str">"$DATA_DIR"</span>
+<span class="keyword">fi</span>
+
+<span class="comment"># Loops</span>
+<span class="keyword">for</span> file <span class="keyword">in</span> /data/raw/<span class="str">*.csv</span>; <span class="keyword">do</span>
+    <span class="cmd-text">echo</span> <span class="str">"Processing: $file"</span>
+    <span class="cmd-text">python</span> process.py <span class="str">"$file"</span>
+<span class="keyword">done</span>
+
+<span class="comment"># Exit codes — critical for pipeline error handling</span>
+<span class="cmd-text">python</span> etl.py
+<span class="keyword">if</span> [ $? <span class="flag">-ne</span> 0 ]; <span class="keyword">then</span>
+    <span class="cmd-text">echo</span> <span class="str">"ETL failed! Alerting..."</span>
+    <span class="keyword">exit</span> 1
+<span class="keyword">fi</span>
+    </div>
+
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd">echo $?</div>
+        <div class="cmd-desc">Exit code of last command. 0 = success, anything else = failure. Critical for error handling in pipelines.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">set -e</div>
+        <div class="cmd-desc">Put at top of script. Exit immediately on any error. Prevents silent failures in ETL scripts.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">set -euo pipefail</div>
+        <div class="cmd-desc">Strict mode. Also catches undefined vars (-u) and pipe failures (-o pipefail). Use in production scripts.</div>
+        <span class="cmd-tag tag-advanced">advanced</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">date +%Y-%m-%d</div>
+        <div class="cmd-desc">Current date formatted. Use for naming daily data files/partitions: data_2024-01-15.csv</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 CRON ===================== -->
+  <section class="section" id="scheduling">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Cron & Scheduling</h2>
+    </div>
+    <p class="section-desc"># Automating periodic jobs — before you use Airflow, you need to understand cron</p>
+
+    <div class="code-block">
+<span class="comment"># Edit cron jobs</span>
+<span class="cmd-text">crontab -e</span>       <span class="comment"># edit current user's crontab</span>
+<span class="cmd-text">crontab -l</span>       <span class="comment"># list current cron jobs</span>
+
+<span class="comment"># Cron syntax: MIN HOUR DAY MONTH WEEKDAY COMMAND</span>
+<span class="comment">#  ┌──── minute (0-59)</span>
+<span class="comment">#  │ ┌──── hour (0-23)</span>
+<span class="comment">#  │ │ ┌──── day of month (1-31)</span>
+<span class="comment">#  │ │ │ ┌──── month (1-12)</span>
+<span class="comment">#  │ │ │ │ ┌──── weekday (0-6, 0=Sunday)</span>
+<span class="comment">#  │ │ │ │ │</span>
+  <span class="str">0 2 * * *</span> <span class="cmd-text">/usr/bin/python3</span> /scripts/daily_etl.py >> /logs/etl.log 2>&1
+  <span class="comment"># ↑ Runs daily at 2:00 AM</span>
+
+  <span class="str">*/15 * * * *</span> <span class="cmd-text">/scripts/poll_api.sh</span>
+  <span class="comment"># ↑ Every 15 minutes</span>
+
+  <span class="str">0 0 1 * *</span> <span class="cmd-text">/scripts/monthly_report.py</span>
+  <span class="comment"># ↑ First day of every month at midnight</span>
+    </div>
+
+    <div class="alert alert-warn">
+      <span class="alert-icon">⚠</span>
+      <span>Airflow is the real scheduler in DE, but Airflow's DAG scheduling is conceptually identical to cron. Learning cron syntax helps you understand Airflow schedules.</span>
+    </div>
+  </section>
+
+  <!-- ===================== 11 ENV & CONFIG ===================== -->
+  <section class="section" id="env">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2 class="section-title">Environment & Config</h2>
+    </div>
+    <p class="section-desc"># Managing secrets, Python environments, and system config</p>
+
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd">export DB_PASS="secret123"</div>
+        <div class="cmd-desc">Set environment variable for current session. Access in Python: os.environ['DB_PASS']</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">echo $PATH</div>
+        <div class="cmd-desc">Print PATH variable. Troubleshoot why python3/pip commands aren't found.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">source ~/.bashrc</div>
+        <div class="cmd-desc">Reload bash config. Run after editing .bashrc so changes take effect without relogging.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">python3 -m venv venv</div>
+        <div class="cmd-desc">Create Python virtual environment. Isolate project dependencies. Always use venv for DE projects.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">source venv/bin/activate</div>
+        <div class="cmd-desc">Activate virtual environment. Your pip installs now go into the venv, not system Python.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">pip install -r requirements.txt</div>
+        <div class="cmd-desc">Install all dependencies. Standard for setting up any Python DE project.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">which python3 / python3 --version</div>
+        <div class="cmd-desc">Check which Python is active and its version. First debugging step for wrong-env issues.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">cat ~/.bash_profile / ~/.bashrc</div>
+        <div class="cmd-desc">View startup config. Where PATH, env vars, aliases are set permanently.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">nano ~/.bashrc</div>
+        <div class="cmd-desc">Edit bash config. Add permanent aliases: <code>alias ll='ls -lah'</code> Ctrl+X to save in nano.</div>
+        <span class="cmd-tag tag-important">important</span>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd">env | grep -i db</div>
+        <div class="cmd-desc">Print all env vars filtered for DB. Verify credentials are set before running pipeline.</div>
+        <span class="cmd-tag tag-de">DE use</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 DE PATTERNS ===================== -->
+  <section class="section" id="de-patterns">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2 class="section-title">Real DE Patterns</h2>
+    </div>
+    <p class="section-desc"># Putting it all together — actual workflows you'll use on the job</p>
+
+    <div class="code-block">
+<span class="comment">### PATTERN 1: Run ETL and log output with timestamp</span>
+<span class="cmd-text">nohup</span> python3 etl.py >> /logs/etl_<span class="str">$(date +%F)</span>.log 2>&1 &
+<span class="cmd-text">echo</span> "Job started with PID: $!"
+</div>
+
+    <div class="code-block">
+<span class="comment">### PATTERN 2: Process all files in a dir, skip already processed</span>
+<span class="keyword">for</span> file <span class="keyword">in</span> /data/raw/<span class="str">*.csv</span>; <span class="keyword">do</span>
+    fname=<span class="str">$(basename "$file")</span>
+    <span class="keyword">if</span> [ ! -f <span class="str">"/data/processed/$fname"</span> ]; <span class="keyword">then</span>
+        <span class="cmd-text">python3</span> ingest.py <span class="str">"$file"</span> && <span class="cmd-text">mv</span> <span class="str">"$file"</span> /data/processed/
+    <span class="keyword">fi</span>
+<span class="keyword">done</span>
+</div>
+
+    <div class="code-block">
+<span class="comment">### PATTERN 3: Quick CSV inspection (first thing on any new dataset)</span>
+<span class="cmd-text">echo</span> <span class="str">"=== Row Count ==="</span>  && <span class="cmd-text">wc -l</span> data.csv
+<span class="cmd-text">echo</span> <span class="str">"=== Headers ==="</span>    && <span class="cmd-text">head -1</span> data.csv
+<span class="cmd-text">echo</span> <span class="str">"=== Sample ==="</span>     && <span class="cmd-text">head -5</span> data.csv | <span class="cmd-text">column -t -s','</span>
+<span class="cmd-text">echo</span> <span class="str">"=== File Size ==="</span>  && <span class="cmd-text">du -sh</span> data.csv
+</div>
+
+    <div class="code-block">
+<span class="comment">### PATTERN 4: Monitor a running Spark/Python job</span>
+<span class="cmd-text">tail -f</span> /logs/spark_job.log | <span class="cmd-text">grep -E</span> <span class="str">"(ERROR|WARN|INFO.*rows)"</span>
+</div>
+
+    <div class="code-block">
+<span class="comment">### PATTERN 5: DB backup to S3 (cron'd)</span>
+<span class="cmd-text">pg_dump</span> mydb | <span class="cmd-text">gzip</span> | <span class="cmd-text">aws s3 cp</span> - s3://my-bucket/backup_<span class="str">$(date +%F)</span>.sql.gz
+</div>
+
+    <div class="pipeline">
+      <div class="pipe-step">SSH to server</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">activate venv</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">run ETL script</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">tail logs</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">verify output</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span># linux-cli-for-de.html</span>
+    <span>essential · important · DE use · advanced</span>
+  </footer>
+
+</div>
+</body>
+</html>

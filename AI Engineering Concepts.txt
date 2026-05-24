@@ -1,0 +1,61 @@
+AI Engineering
+│
+├── Foundations
+│   ├── Python
+│   ├── APIs
+│   ├── Backend Development
+│   ├── Databases
+│   ├── Linux
+│   └── Cloud Basics
+│
+├── Machine Learning Basics
+│   ├── Supervised Learning
+│   ├── Neural Networks
+│   ├── Embeddings
+│   └── Model Evaluation
+│
+├── Deep Learning
+│   ├── Transformers
+│   ├── Tokenization
+│   ├── Attention Mechanism
+│   ├── Fine-Tuning
+│   └── Quantization
+│
+├── LLM Engineering
+│   ├── Prompt Engineering
+│   ├── RAG (Retrieval-Augmented Generation)
+│   ├── Vector Databases
+│   ├── Context Management
+│   ├── Function Calling
+│   ├── AI Agents
+│   └── Multi-Agent Systems
+│
+├── AI Infrastructure
+│   ├── GPUs
+│   ├── CUDA
+│   ├── Docker
+│   ├── Kubernetes
+│   ├── Model Serving
+│   └── Inference Optimization
+│
+├── MLOps / LLMOps
+│   ├── Deployment
+│   ├── Monitoring
+│   ├── CI/CD
+│   ├── Experiment Tracking
+│   └── Model Versioning
+│
+├── Multimodal AI
+│   ├── Computer Vision
+│   ├── Speech AI
+│   ├── OCR
+│   ├── Image Generation
+│   └── Video Understanding
+│
+└── AI Product Systems
+    ├── Chatbots
+    ├── AI Assistants
+    ├── Recommendation Systems
+    ├── Search Systems
+    ├── Automation Pipelines
+    └── Enterprise AI Applications

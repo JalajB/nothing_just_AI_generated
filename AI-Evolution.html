@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & ML — Complete Topic Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1117;
+    --border: #1a2333;
+    --accent1: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --accent6: #ec4899;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --card: #111827;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* starfield bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 40%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 20%, rgba(255,255,255,0.25) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 60%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 35%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 70%, rgba(255,255,255,0.1) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 85%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 90%, rgba(255,255,255,0.1) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  .hero h1 .line1 { display: block; color: var(--text); }
+  .hero h1 .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.6s;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.8s;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent1);
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    padding: 0 24px 48px;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1s;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 20px;
+    gap: 12px;
+    width: 100%;
+    max-width: 500px;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--accent1);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+
+  .search-box svg { color: var(--muted); flex-shrink: 0; }
+
+  .search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .search-box input::placeholder { color: var(--muted); }
+
+  /* ERA NAVIGATION */
+  .era-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 24px 48px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.1s;
+  }
+
+  .era-pill {
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .era-pill:hover, .era-pill.active {
+    border-color: var(--accent1);
+    color: var(--accent1);
+    background: rgba(0,212,255,0.07);
+  }
+
+  /* ERA SECTION */
+  .era-section {
+    margin-bottom: 72px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .era-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .era-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .era-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.07;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .era-info { flex: 1; }
+
+  .era-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .era-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .era-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 640px;
+  }
+
+  .era-years {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* CATEGORY GRID */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .cat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .cat-card:hover {
+    border-color: rgba(255,255,255,0.12);
+    transform: translateY(-2px);
+  }
+
+  .cat-card:hover::before { opacity: 1; }
+
+  .cat-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .cat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .cat-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .topic-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+  }
+
+  .topic-item:last-child { border-bottom: none; }
+
+  .topic-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .topic-name {
+    font-size: 12px;
+    color: #c0cfe0;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .topic-name.hidden { display: none; }
+
+  /* color themes per era */
+  .era-c1 .era-badge { background: rgba(0,212,255,0.1); color: var(--accent1); border: 1px solid rgba(0,212,255,0.2); }
+  .era-c1 .cat-card::before { background: linear-gradient(90deg, var(--accent1), transparent); }
+  .era-c1 .cat-icon { background: rgba(0,212,255,0.1); }
+  .era-c1 .topic-dot { background: var(--accent1); }
+  .era-c1 .cat-name { color: var(--accent1); }
+
+  .era-c2 .era-badge { background: rgba(124,58,237,0.1); color: var(--accent2); border: 1px solid rgba(124,58,237,0.2); }
+  .era-c2 .cat-card::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .era-c2 .cat-icon { background: rgba(124,58,237,0.1); }
+  .era-c2 .topic-dot { background: var(--accent2); }
+  .era-c2 .cat-name { color: var(--accent2); }
+
+  .era-c3 .era-badge { background: rgba(16,185,129,0.1); color: var(--accent3); border: 1px solid rgba(16,185,129,0.2); }
+  .era-c3 .cat-card::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .era-c3 .cat-icon { background: rgba(16,185,129,0.1); }
+  .era-c3 .topic-dot { background: var(--accent3); }
+  .era-c3 .cat-name { color: var(--accent3); }
+
+  .era-c4 .era-badge { background: rgba(245,158,11,0.1); color: var(--accent4); border: 1px solid rgba(245,158,11,0.2); }
+  .era-c4 .cat-card::before { background: linear-gradient(90deg, var(--accent4), transparent); }
+  .era-c4 .cat-icon { background: rgba(245,158,11,0.1); }
+  .era-c4 .topic-dot { background: var(--accent4); }
+  .era-c4 .cat-name { color: var(--accent4); }
+
+  .era-c5 .era-badge { background: rgba(239,68,68,0.1); color: var(--accent5); border: 1px solid rgba(239,68,68,0.2); }
+  .era-c5 .cat-card::before { background: linear-gradient(90deg, var(--accent5), transparent); }
+  .era-c5 .cat-icon { background: rgba(239,68,68,0.1); }
+  .era-c5 .topic-dot { background: var(--accent5); }
+  .era-c5 .cat-name { color: var(--accent5); }
+
+  .era-c6 .era-badge { background: rgba(236,72,153,0.1); color: var(--accent6); border: 1px solid rgba(236,72,153,0.2); }
+  .era-c6 .cat-card::before { background: linear-gradient(90deg, var(--accent6), transparent); }
+  .era-c6 .cat-icon { background: rgba(236,72,153,0.1); }
+  .era-c6 .topic-dot { background: var(--accent6); }
+  .era-c6 .cat-name { color: var(--accent6); }
+
+  .era-c7 .era-badge { background: rgba(99,102,241,0.1); color: #818cf8; border: 1px solid rgba(99,102,241,0.2); }
+  .era-c7 .cat-card::before { background: linear-gradient(90deg, #818cf8, transparent); }
+  .era-c7 .cat-icon { background: rgba(99,102,241,0.1); }
+  .era-c7 .topic-dot { background: #818cf8; }
+  .era-c7 .cat-name { color: #818cf8; }
+
+  .era-c8 .era-badge { background: rgba(20,184,166,0.1); color: #2dd4bf; border: 1px solid rgba(20,184,166,0.2); }
+  .era-c8 .cat-card::before { background: linear-gradient(90deg, #2dd4bf, transparent); }
+  .era-c8 .cat-icon { background: rgba(20,184,166,0.1); }
+  .era-c8 .topic-dot { background: #2dd4bf; }
+  .era-c8 .cat-name { color: #2dd4bf; }
+
+  /* timeline connector */
+  .timeline-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 48px;
+    padding: 0 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.2s;
+  }
+
+  .tl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent1);
+    flex-shrink: 0;
+    box-shadow: 0 0 10px var(--accent1);
+  }
+
+  .tl-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 60px 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 640px) {
+    .cat-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .era-number { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">◈ From Birth to God Level ◈</p>
+    <h1>
+      <span class="line1">The Complete</span>
+      <span class="line2">AI & ML Universe</span>
+    </h1>
+    <p class="hero-sub">Every theoretical topic in AI & ML — from ancient ideas to frontier research — arranged in evolutionary order. No maths. No code. Just concepts.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Topics</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Eras</div></div>
+      <div class="stat"><div class="stat-num">~80</div><div class="stat-label">Years of History</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="Search any topic..." oninput="filterTopics(this.value)">
+  </div>
+</div>
+
+<div class="era-nav" id="eraPills">
+  <button class="era-pill active" onclick="filterEra('all', this)">All Eras</button>
+  <button class="era-pill" onclick="filterEra('era-1', this)">Ancient Roots</button>
+  <button class="era-pill" onclick="filterEra('era-2', this)">AI Birth</button>
+  <button class="era-pill" onclick="filterEra('era-3', this)">Symbolic AI</button>
+  <button class="era-pill" onclick="filterEra('era-4', this)">ML Rise</button>
+  <button class="era-pill" onclick="filterEra('era-5', this)">Deep Learning</button>
+  <button class="era-pill" onclick="filterEra('era-6', this)">Big Data Era</button>
+  <button class="era-pill" onclick="filterEra('era-7', this)">LLM Era</button>
+  <button class="era-pill" onclick="filterEra('era-8', this)">God Level</button>
+</div>
+
+<div class="container" id="mainContent">
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ERA 1 -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="era-section era-c1" id="era-1" data-era="era-1">
+  <div class="era-header">
+    <div class="era-number">01</div>
+    <div class="era-info">
+      <span class="era-badge">⚡ Ancient Roots</span>
+      <h2 class="era-title">Pre-Computational Foundations</h2>
+      <p class="era-desc">Long before computers existed, philosophers, mathematicians, and inventors laid the conceptual groundwork for thinking machines — ideas about logic, reason, and automating thought.</p>
+      <p class="era-years">~350 BC → 1940s</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🧠</div>
+        <span class="cat-name">Philosophy of Mind & Logic</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">The concept of "thinking" — can machines think?</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Aristotelian Logic — rules of valid reasoning</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Formal Deductive Reasoning</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Boolean Logic — True / False, AND / OR / NOT</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Syllogisms — if A then B reasoning chains</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">The idea of Automata — mechanical beings</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Leibniz's dream of a "calculus of reasoning"</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔬</div>
+        <span class="cat-name">Early Neuroscience Concepts</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Biological neuron — how brain cells fire</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Synaptic connections and signal transmission</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Hebbian Learning — "neurons that fire together, wire together"</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">McCulloch-Pitts Neuron model (1943)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">The brain as a computational device idea</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Threshold firing model</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">⚙️</div>
+        <span class="cat-name">Mechanical Computation Ideas</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Babbage's Analytical Engine — first general computer concept</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Algorithms — step-by-step problem solving procedures</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Formal languages and symbol manipulation</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Turing Machine — theoretical model of computation (1936)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Computability — what problems can a machine solve?</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Halting Problem — limits of computation</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ERA 2 -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="era-section era-c2" id="era-2" data-era="era-2">
+  <div class="era-header">
+    <div class="era-number">02</div>
+    <div class="era-info">
+      <span class="era-badge">🚀 AI Birth</span>
+      <h2 class="era-title">The Dawn of Artificial Intelligence</h2>
+      <p class="era-desc">The field of AI is officially born. Researchers begin asking: can we make a machine that learns, reasons, and plays games? First real programs and fundamental ideas emerge.</p>
+      <p class="era-years">1950 → 1969</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🎯</div>
+        <span class="cat-name">Foundational AI Concepts</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">The Turing Test — can a machine imitate a human?</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Artificial Intelligence — the term coined (Dartmouth, 1956)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Intelligent agent — anything that perceives and acts</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Problem solving — searching for solutions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Heuristics — rules of thumb to guide search</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">State space — all possible situations in a problem</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Search algorithms (conceptually) — BFS, DFS</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🕹️</div>
+        <span class="cat-name">Game Playing & Machine Learning Seeds</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Arthur Samuel's Checkers program — first self-improving machine</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Machine Learning — term coined by Samuel (1959)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Learning by example vs. explicit rules</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Minimax strategy in games</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Game trees and decision trees</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Perceptron — first trainable neural network (Rosenblatt, 1957)</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🗣️</div>
+        <span class="cat-name">Language & Knowledge Ideas</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Natural language — can machines understand words?</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">LISP language — AI's first programming language</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Knowledge representation — how to store facts</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Semantic networks — concepts linked by relationships</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">ELIZA — first chatbot (MIT, 1966)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Pattern matching in text</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ERA 3 -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="era-section era-c3" id="era-3" data-era="era-3">
+  <div class="era-header">
+    <div class="era-number">03</div>
+    <div class="era-info">
+      <span class="era-badge">🧩 Symbolic AI</span>
+      <h2 class="era-title">The Symbolic AI Era & AI Winters</h2>
+      <p class="era-desc">AI researchers believe intelligence = explicit rules and logic. Expert systems boom, then bust. The field hits walls, funders lose faith — multiple "AI winters" freeze progress.</p>
+      <p class="era-years">1970 → 1986</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">📋</div>
+        <span class="cat-name">Expert Systems</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Expert System — AI that mimics human expertise with rules</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Knowledge Base — database of domain-specific facts</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Inference Engine — applies rules to the knowledge base</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Rule-based reasoning — IF condition THEN action</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Forward chaining — starting from facts, reaching conclusions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Backward chaining — starting from goal, tracing back to facts</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">MYCIN — medical diagnosis expert system</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Knowledge acquisition bottleneck problem</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔍</div>
+        <span class="cat-name">Reasoning Under Uncertainty</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Uncertainty in AI — not all facts are certain</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Fuzzy Logic — degrees of truth (not just 0 or 1)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Probability theory applied to AI</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Bayesian reasoning — updating beliefs with evidence</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Dempster-Shafer theory of belief</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Default reasoning — assuming norms unless told otherwise</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Non-monotonic reasoning — changing conclusions with new info</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🗺️</div>
+        <span class="cat-name">Planning & Search</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI Planning — how agents make sequences of actions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Constraint satisfaction — meeting multiple requirements simultaneously</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Heuristic search (A* concept)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Combinatorial explosion — why search gets hard fast</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Frames — structured knowledge packages (Minsky)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Scripts — AI understanding of event sequences</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">❄️</div>
+        <span class="cat-name">AI Winters & Criticism</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">First AI Winter (1974–1980) — failed promises, cut funding</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Lighthill Report — critique of AI research</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Second AI Winter (1987–1993) — expert systems collapse</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Brittleness problem — rules break on edge cases</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Frame Problem — how to track what stays the same</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Symbol grounding problem — symbols don't inherently have meaning</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Chinese Room argument (Searle) — does AI truly understand?</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ERA 4 -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="era-section era-c4" id="era-4" data-era="era-4">
+  <div class="era-header">
+    <div class="era-number">04</div>
+    <div class="era-info">
+      <span class="era-badge">📈 ML Rise</span>
+      <h2 class="era-title">The Machine Learning Revolution</h2>
+      <p class="era-desc">The paradigm shifts. Instead of programming rules, we let machines learn patterns from data. Statistical methods dominate. Neural networks return from exile.</p>
+      <p class="era-years">1986 → 2011</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">📊</div>
+        <span class="cat-name">Core ML Concepts</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Machine Learning — learning from data without explicit rules</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Training data vs. test data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Features — input variables used to learn</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Labels — the correct answers in training data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Model — a learned function mapping inputs to outputs</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Generalization — performing well on unseen data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Overfitting — memorizing training data, failing on new data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Underfitting — model too simple to learn the pattern</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Bias-Variance Tradeoff</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🎓</div>
+        <span class="cat-name">Types of Learning</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Supervised Learning — learning with labeled examples</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Unsupervised Learning — finding patterns without labels</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Reinforcement Learning — learning via rewards and penalties</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Semi-supervised Learning — mix of labeled and unlabeled data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Self-supervised Learning — model creates its own labels</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Online Learning — learning continuously from a data stream</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Batch Learning — learning from the full dataset at once</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">📌</div>
+        <span class="cat-name">Supervised Learning Tasks</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Classification — predicting a category (spam or not spam)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Regression — predicting a continuous number (house price)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Binary Classification — two possible outcomes</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Multi-class Classification — many possible outcomes</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Multi-label Classification — multiple labels per input</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Ranking — ordering results by relevance</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔀</div>
+        <span class="cat-name">Unsupervised Learning Tasks</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Clustering — grouping similar data points</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Dimensionality Reduction — compressing data while keeping info</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Anomaly Detection — finding unusual data points</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Density Estimation — understanding how data is distributed</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Association Rule Learning — finding "X → Y" patterns in data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Topic Modeling — discovering themes in documents</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🏆</div>
+        <span class="cat-name">Reinforcement Learning Concepts</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Agent — the learner / decision maker</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Environment — what the agent interacts with</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">State — current situation of the agent</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Action — choices available to the agent</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Reward — feedback signal (positive or negative)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Policy — strategy that maps states to actions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Value Function — expected future reward from a state</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Exploration vs. Exploitation tradeoff</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Markov Decision Process (MDP) — formal RL framework</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🧮</div>
+        <span class="cat-name">Core ML Algorithms (Conceptual)</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Decision Trees — branching if/else structures from data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Random Forests — ensemble of many decision trees</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Support Vector Machines (SVMs) — finding the best separating boundary</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">K-Nearest Neighbors (KNN) — classify by closest examples</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Naive Bayes — probabilistic classification</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Logistic Regression — probability-based classification</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Ensemble Methods — combining multiple models</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Boosting — building models that fix each other's errors</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Bagging — training models on random subsets of data</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔁</div>
+        <span class="cat-name">Neural Network Comeback</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Multi-layer Perceptron (MLP) — networks with hidden layers</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Backpropagation — the algorithm that trains neural networks</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Activation Functions — what makes neurons "fire" (sigmoid, tanh)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Gradient Descent — finding the minimum error</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Loss Function — measuring how wrong the model is</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Learning Rate — how big steps are during training</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Vanishing Gradient Problem — deep networks lose signal</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">📉</div>
+        <span class="cat-name">Model Evaluation</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Accuracy — % of correct predictions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Precision and Recall</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">F1 Score — balance between precision and recall</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Confusion Matrix — breakdown of correct/wrong predictions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Cross-Validation — testing model on different data splits</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">ROC-AUC — trade-off between true/false positives</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Train / Validation / Test split</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🛠️</div>
+        <span class="cat-name">Data Concepts</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Data Preprocessing — cleaning and preparing data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Feature Engineering — creating better input variables</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Feature Selection — choosing only relevant features</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Data Normalization and Scaling</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Missing data handling</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Class Imbalance — when one category dominates the data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Data Augmentation — artificially expanding training data</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ERA 5 -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="era-section era-c5" id="era-5" data-era="era-5">
+  <div class="era-header">
+    <div class="era-number">05</div>
+    <div class="era-info">
+      <span class="era-badge">🔥 Deep Learning</span>
+      <h2 class="era-title">The Deep Learning Explosion</h2>
+      <p class="era-desc">GPUs make deep neural networks trainable. AlexNet shocks the world in 2012. Suddenly machines can see, hear, and speak. Every subfield of AI transforms overnight.</p>
+      <p class="era-years">2012 → 2017</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🕸️</div>
+        <span class="cat-name">Deep Learning Foundations</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Deep Neural Networks — many hidden layers</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Representation Learning — networks learn their own features</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Hierarchical Feature Learning — edges → shapes → objects</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">ReLU Activation Function — solved vanishing gradient</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Dropout — randomly disabling neurons to prevent overfitting</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Batch Normalization — stabilizing training</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Skip Connections (Residual Networks) — bypassing layers</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">GPU Acceleration — why deep learning became practical</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">👁️</div>
+        <span class="cat-name">Computer Vision</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Computer Vision — enabling machines to understand images</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Convolutional Neural Networks (CNNs)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Convolution — sliding filter detecting patterns in images</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Pooling — down-sampling to reduce spatial size</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Image Classification — labeling what's in an image</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Object Detection — finding and locating objects in images</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Image Segmentation — pixel-level classification</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Facial Recognition</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Optical Character Recognition (OCR)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Pose Estimation</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔄</div>
+        <span class="cat-name">Sequence Models & RNNs</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Recurrent Neural Networks (RNNs) — networks with memory</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Sequential data — text, audio, time series</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Hidden State — RNN's memory of past inputs</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">LSTM (Long Short-Term Memory) — solving long-term dependency</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">GRU (Gated Recurrent Unit) — lighter alternative to LSTM</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Sequence-to-Sequence Models — input/output both sequences</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Time Series Forecasting</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Speech Recognition</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🎨</div>
+        <span class="cat-name">Generative Models (Early)</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Generative vs. Discriminative Models</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Autoencoders — compress then reconstruct data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Variational Autoencoders (VAE) — probabilistic generation</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Generative Adversarial Networks (GANs) — two networks competing</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Generator Network — creates fake data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Discriminator Network — tells real from fake</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Latent Space — compressed representation of data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Mode Collapse — GAN failure mode</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🗣️</div>
+        <span class="cat-name">Early NLP with Deep Learning</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Word Embeddings — representing words as vectors</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Word2Vec — learning word meaning from context</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">GloVe — word embeddings from co-occurrence stats</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Tokenization — splitting text into units</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Sentiment Analysis — understanding emotion in text</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Named Entity Recognition (NER) — finding names/places in text</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Machine Translation — language-to-language conversion</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Encoder-Decoder architecture</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">♟️</div>
+        <span class="cat-name">Deep Reinforcement Learning</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Deep Q-Network (DQN) — RL with neural networks</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Policy Gradient Methods</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Actor-Critic Methods</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">DeepMind AlphaGo — AI beating world champion in Go</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Reward Shaping — designing good reward signals</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Model-based vs. Model-free RL</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Simulation Environments (OpenAI Gym concept)</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ERA 6 -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="era-section era-c6" id="era-6" data-era="era-6">
+  <div class="era-header">
+    <div class="era-number">06</div>
+    <div class="era-info">
+      <span class="era-badge">🌐 Big Data Era</span>
+      <h2 class="era-title">Attention, Transformers & the Big Data Era</h2>
+      <p class="era-desc">"Attention is All You Need" (2017) rewrites the rules. Transformers replace RNNs. BERT, GPT-1, and GPT-2 arrive. The concept of pretraining on massive data changes everything.</p>
+      <p class="era-years">2017 → 2022</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">⚡</div>
+        <span class="cat-name">Attention Mechanism & Transformers</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Attention Mechanism — focusing on relevant parts of input</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Self-Attention — each token attends to all other tokens</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Multi-Head Attention — multiple parallel attention perspectives</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Transformer Architecture — "Attention is All You Need" (2017)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Positional Encoding — injecting word order into transformers</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Feed-Forward Layers in Transformers</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Encoder-only, Decoder-only, Encoder-Decoder models</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Layer Normalization</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Context Window — how much text a model can process at once</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🏗️</div>
+        <span class="cat-name">Pretraining & Transfer Learning</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Transfer Learning — reusing a model trained on one task for another</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Pretraining — training on huge generic data first</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Fine-Tuning — adapting a pretrained model for a specific task</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">BERT — bidirectional transformer for understanding text</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">GPT (1 & 2) — autoregressive text generation transformers</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Masked Language Modeling — predicting hidden words</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Causal Language Modeling — predict next word</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Foundation Models — one pretrained model, many downstream tasks</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔬</div>
+        <span class="cat-name">Advanced Training Techniques</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Instruction Tuning — training models to follow directions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Few-Shot Learning — learning from very few examples</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Zero-Shot Learning — performing tasks with no examples</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Meta-Learning — "learning to learn"</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Contrastive Learning — learning by comparing similar/different examples</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">CLIP — learning from image-text pairs</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Data Poisoning — corrupting training data (security threat)</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🌊</div>
+        <span class="cat-name">Diffusion Models</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Diffusion Process — gradually adding noise to data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Denoising — learning to reverse the noise</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Score Matching — estimating gradient of data distribution</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">DALL-E — generating images from text descriptions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Stable Diffusion — open-source image generation model</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Classifier-Free Guidance — steering generation without a classifier</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Image Inpainting and Outpainting</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔢</div>
+        <span class="cat-name">Scaling Laws & Model Size</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Scaling Laws — bigger data + bigger model = better results</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Parameters — the learnable weights in a neural network</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Emergent Abilities — unexpected new skills appearing at scale</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Compute Budget — total computing used to train a model</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Model Compression — making large models smaller</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Knowledge Distillation — small model learning from big model</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Quantization — reducing model precision to save memory</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Pruning — removing unimportant parts of a model</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🧠</div>
+        <span class="cat-name">Multimodal AI</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Multimodal Learning — processing multiple data types together</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Vision-Language Models — combining image and text understanding</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Cross-Modal Attention — attending across different data types</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Image Captioning — generating text descriptions of images</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Visual Question Answering (VQA)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Audio-Visual Learning</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Grounding — linking language to visual regions</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🌍</div>
+        <span class="cat-name">NLP Advances</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Question Answering (QA) Systems</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Text Summarization</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Text Generation</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Coreference Resolution — understanding pronouns refer to what</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Relation Extraction — finding relationships between entities</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Part-of-Speech Tagging</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Dependency Parsing — grammatical structure analysis</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Cross-Lingual Models — one model, many languages</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ERA 7 -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="era-section era-c7" id="era-7" data-era="era-7">
+  <div class="era-header">
+    <div class="era-number">07</div>
+    <div class="era-info">
+      <span class="era-badge">💬 LLM Era</span>
+      <h2 class="era-title">The Large Language Model Era</h2>
+      <p class="era-desc">ChatGPT shocks the world. GPT-4, Claude, Gemini emerge. Prompting becomes a skill. RAG, fine-tuning, and alignment become critical problems. AI enters every product.</p>
+      <p class="era-years">2022 → 2024</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">💡</div>
+        <span class="cat-name">Large Language Models (LLMs)</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Large Language Models — very large transformer-based text models</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Autoregressive Generation — predicting one token at a time</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Tokens — the units LLMs process (not always full words)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Temperature — controlling randomness in generation</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Top-P and Top-K Sampling — controlling output diversity</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Hallucination — model confidently stating wrong facts</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">In-Context Learning — learning from examples in the prompt</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Emergent Reasoning — capabilities appearing only at large scale</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">✍️</div>
+        <span class="cat-name">Prompt Engineering</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Prompt Engineering — crafting inputs to get better outputs</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">System Prompt — instructions that set the model's behavior</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Zero-Shot Prompting — asking without examples</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Few-Shot Prompting — providing examples in the prompt</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Chain-of-Thought Prompting — asking model to think step by step</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Role Prompting — telling model to act as an expert</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Prompt Injection — adversarially hijacking a prompt</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Jailbreaking — bypassing model safety guidelines</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔧</div>
+        <span class="cat-name">Fine-Tuning & Adaptation</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Full Fine-Tuning — retraining all model weights on new data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Parameter-Efficient Fine-Tuning (PEFT)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">LoRA (Low-Rank Adaptation) — adding small trainable matrices</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">QLoRA — quantized LoRA for memory efficiency</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Adapter Layers — plug-in modules for task adaptation</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Domain Adaptation — fine-tuning for a specific domain</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Catastrophic Forgetting — model forgetting old knowledge while learning new</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">📚</div>
+        <span class="cat-name">Retrieval-Augmented Generation (RAG)</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">RAG — combining LLMs with external knowledge retrieval</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Vector Database — storing data as numeric vectors for fast search</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Embeddings — converting text to dense vector representations</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Semantic Search — searching by meaning, not just keywords</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Chunking — splitting documents into retrievable pieces</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Retrieval Strategies (dense, sparse, hybrid)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Re-ranking — scoring retrieved documents by relevance</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Knowledge Grounding — anchoring model responses in real facts</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">⚖️</div>
+        <span class="cat-name">AI Alignment & Safety</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI Alignment — ensuring AI pursues intended human values</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">RLHF (Reinforcement Learning from Human Feedback)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Reward Modeling — learning what humans prefer</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Constitutional AI — training models to follow principles</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">DPO (Direct Preference Optimization) — alignment without RL</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Red Teaming — adversarially probing AI for failures</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Harmlessness, Helpfulness, Honesty (HHH)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Value Alignment Problem — hard to specify what humans truly want</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Specification Gaming — achieving reward without intended behavior</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🛡️</div>
+        <span class="cat-name">AI Ethics & Fairness</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Algorithmic Bias — unfair patterns learned from biased data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Fairness Metrics — measuring equity of model outcomes</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Model Transparency — being clear about how a model works</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Explainability — making model decisions understandable</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Accountability in AI systems</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Privacy-Preserving AI</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Federated Learning — training on decentralized private data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Differential Privacy — adding noise to protect individual data</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI Regulation (EU AI Act concept)</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔍</div>
+        <span class="cat-name">Interpretability & XAI</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Explainable AI (XAI) — making black-box models interpretable</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">SHAP — explaining feature contributions to predictions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">LIME — locally explaining individual predictions</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Attention Visualization — seeing what the model focuses on</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Probing classifiers — testing what knowledge is stored where</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Mechanistic Interpretability — understanding circuits inside models</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Saliency Maps — visualizing important input regions</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">📦</div>
+        <span class="cat-name">MLOps & Deployment</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">MLOps — applying DevOps practices to ML systems</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Model Serving — making a model accessible via API</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Model Versioning — tracking different model iterations</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Data Drift — input data changing after model deployment</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Model Monitoring — watching performance in production</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">A/B Testing for ML models</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Model Cards — documentation describing model properties</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Latency vs. Accuracy tradeoffs in deployment</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ERA 8 -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="era-section era-c8" id="era-8" data-era="era-8">
+  <div class="era-header">
+    <div class="era-number">08</div>
+    <div class="era-info">
+      <span class="era-badge">∞ God Level</span>
+      <h2 class="era-title">Frontier AI — Agents, Reasoning & Beyond</h2>
+      <p class="era-desc">AI stops just answering and starts doing. Agents take actions, use tools, plan across sessions. Reasoning models think before speaking. The question shifts to: how do we keep this safe?</p>
+      <p class="era-years">2024 → Present & Future</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🤖</div>
+        <span class="cat-name">AI Agents</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI Agent — model that autonomously takes actions to complete goals</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Tool Use — AI calling APIs, searching web, running code</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Agentic Loops — repeated cycles of observe-plan-act</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">ReAct Framework — Reasoning + Acting together</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Planning in LLMs — multi-step task decomposition</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Memory in Agents (short-term, long-term, episodic)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Multi-Agent Systems — multiple AI agents collaborating</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Orchestrator vs. Subagent roles</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Computer Use Agents — AI controlling a computer directly</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Agent Evaluation Benchmarks</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🧩</div>
+        <span class="cat-name">Reasoning Models</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Chain-of-Thought Reasoning — thinking through steps explicitly</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Tree-of-Thought — exploring multiple reasoning branches</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Extended Thinking / Reasoning Tokens (o1, R1 models)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Test-Time Compute — using more compute at inference for better answers</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Process Reward Models — rewarding correct reasoning steps</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Self-Consistency — sampling many answers and picking most common</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Reflection — model critiquing and improving its own output</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Mathematical Reasoning in LLMs</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Code Reasoning and Execution</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🌐</div>
+        <span class="cat-name">Advanced Architectures</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Mixture of Experts (MoE) — routing inputs to specialist sub-networks</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Sparse Models — activating only part of the network per input</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Long Context Models — processing millions of tokens</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">State Space Models (SSM / Mamba) — RNN alternative to transformers</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Hybrid Architectures — combining transformers with SSMs</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Vision Transformers (ViT) — applying transformers to images</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Multi-token Prediction — predicting many future tokens at once</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Flash Attention — memory-efficient attention computation</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🎭</div>
+        <span class="cat-name">Generative AI Frontiers</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Text-to-Video Generation</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Text-to-3D Generation</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Text-to-Music / Audio Generation</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Voice Cloning and Speech Synthesis</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Deepfakes — synthetic media that fakes real people</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI-generated Code (Copilots)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">World Models — AI that understands physical environment dynamics</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Neural Rendering and NeRF</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">⚠️</div>
+        <span class="cat-name">AI Safety (Frontier)</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Superalignment — aligning AI smarter than humans</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Deceptive Alignment — model appearing aligned during training but not deployment</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Scalable Oversight — supervising AI that outperforms human evaluators</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Debate — two AIs arguing, humans judge winner</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Interpretability-based Safety — understanding models to ensure safety</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Corrigibility — AI that accepts human correction</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Goal Misgeneralization — AI pursuing wrong goal in new environments</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Treacherous Turn — hypothetical unsafe AI hiding until capable enough</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI Containment strategies</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🌟</div>
+        <span class="cat-name">Artificial General Intelligence (AGI)</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Narrow AI (ANI) — AI that does one specific thing</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">General AI (AGI) — AI that can do anything a human can</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Artificial Superintelligence (ASI) — AI surpassing all human intelligence</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">The Singularity — hypothetical runaway technological growth</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Cognitive Architectures — unified systems for general intelligence</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Benchmarks for AGI — how would we even test for it?</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Consciousness in AI — philosophical debate</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Hard Problem of Consciousness applied to AI</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🔭</div>
+        <span class="cat-name">Emerging & Future Topics</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Neuromorphic Computing — hardware inspired by the brain</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Quantum Machine Learning — ML using quantum computers</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Embodied AI — agents with physical bodies in real world</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Robotics Foundation Models — general-purpose robot brains</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Continual / Lifelong Learning — AI that never stops learning</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Causal AI — models that understand cause and effect</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Neuro-symbolic AI — combining deep learning with symbolic logic</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Edge AI — running models directly on devices</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI-driven Scientific Discovery (AlphaFold concept)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Synthetic Data Generation for training</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI Governance and International Policy</span></div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-head">
+        <div class="cat-icon">🏛️</div>
+        <span class="cat-name">AI Research Culture & Infrastructure</span>
+      </div>
+      <div class="topic-list">
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Open Source vs. Closed Source AI (Llama vs. GPT-4)</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI Labs and the compute race</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Benchmarking — evaluating and comparing AI models</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Benchmark Contamination — test data leaking into training</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Reproducibility Crisis in ML research</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Environmental cost of AI training</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Model Weights — what's learned, and who owns it</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">AI-generated content detection</span></div>
+        <div class="topic-item"><div class="topic-dot"></div><span class="topic-name">Human-AI collaboration paradigms</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <div class="container">
+    <p style="font-family:'Syne',sans-serif;font-size:13px;color:var(--text);margin-bottom:8px;">AI & ML Complete Topic Universe</p>
+    <p>Theoretical topics only · Arranged evolutionarily from ~350 BC to present · No maths, no code</p>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const sections = document.querySelectorAll('.era-section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.05 });
+  sections.forEach(s => observer.observe(s));
+
+  // Era filter
+  function filterEra(eraId, btn) {
+    document.querySelectorAll('.era-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    sections.forEach(s => {
+      if (eraId === 'all' || s.dataset.era === eraId) {
+        s.style.display = '';
+      } else {
+        s.style.display = 'none';
+      }
+    });
+  }
+
+  // Search
+  function filterTopics(query) {
+    query = query.toLowerCase().trim();
+    if (!query) {
+      // restore everything
+      document.querySelectorAll('.topic-item').forEach(t => t.style.display = '');
+      document.querySelectorAll('.cat-card').forEach(c => c.style.display = '');
+      sections.forEach(s => s.style.display = '');
+      return;
+    }
+
+    sections.forEach(section => {
+      let sectionHasMatch = false;
+      section.querySelectorAll('.cat-card').forEach(card => {
+        let cardHasMatch = false;
+        card.querySelectorAll('.topic-item').forEach(item => {
+          const text = item.querySelector('.topic-name').textContent.toLowerCase();
+          if (text.includes(query)) {
+            item.style.display = '';
+            cardHasMatch = true;
+            sectionHasMatch = true;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        card.style.display = cardHasMatch ? '' : 'none';
+      });
+      section.style.display = sectionHasMatch ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

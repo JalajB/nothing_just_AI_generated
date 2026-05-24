@@ -1,0 +1,30 @@
+Regression (predicting a number)
+
+Linear Regression
+Polynomial Regression
+Ridge / Lasso Regression
+ElasticNet
+SVR (Support Vector Regression)
+
+Classification (predicting a category)
+
+Logistic Regression
+Decision Tree
+Random Forest
+SVM (Support Vector Machine)
+KNN (K-Nearest Neighbors)
+Naive Bayes
+XGBoost / LightGBM / CatBoost
+
+Clustering (no labels, find groups)
+
+K-Means
+DBSCAN
+Hierarchical Clustering
+
+Neural Network based
+
+ANN (basic neural network)
+CNN (images)
+RNN / LSTM (sequences, time series)
+Transformer (text, modern everything)
